@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Necro.Web.dll",
   "resources": {
-    "hash": "sha256-L/wY1Sxw10qdY8logdpa+eLHV+YKJT2aUNnihCwQNgk=",
+    "hash": "sha256-hTEvRrko9CM7OnXfwWUPfilsghiJpHWUzOjcHDp2IlE=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-jM5CDYGrtS2pA0oytUArKrGJ9S6Ovlw0f8d56LMfReg="
     },
@@ -13,14 +13,14 @@
     },
     "assembly": {
       "Necro.Nucleo.wasm": "sha256-F+q9OzatT7/+ed5QagOGzbHljdmVgHuoB4j6Aj+DSyw=",
-      "Necro.Web.wasm": "sha256-Wc2f8lWht0T/lq9XXqPKP3m1R+l9xyJNWOUhaJuKm4M=",
+      "Necro.Web.wasm": "sha256-UP7iw3I7y+2faskmQQ7Dc/5iG+Ps/icRG08/7LKOkZM=",
       "netstandard.wasm": "sha256-z401rx53YQDwUYBvIlnmjy8WJva6ly9wsOGB2ZGsmZQ=",
       "System.Collections.Concurrent.wasm": "sha256-vOrGmlkTElU7l6FlERYOgusSeB6teFyNv+CWwfMGEeQ=",
       "System.Collections.wasm": "sha256-iYwguHzIBS6ywV00ALR/sU2xBeALL65WFwdeaJ0RcGU=",
       "System.Memory.wasm": "sha256-uGdVV+zVKAIGODA4SyhExSAQ39tJnHQlR6zrNmRIM6w=",
       "System.Private.CoreLib.wasm": "sha256-KBCu4kRkVlx2HLKQTqs7ru1E0CwOtQ0gF6I9KLvmlDQ=",
       "System.Private.Uri.wasm": "sha256-vdaaXKDQrjLuAk/JYrP5/4SmLXQ20Mo/B2uZKA+3UMk=",
-      "System.Runtime.wasm": "sha256-0Y3tK5DXaqYEYXLzo1gdDc/WveAQm3V1jIVVV8B6SsE=",
+      "System.Runtime.wasm": "sha256-zB2IEmHWfcU2S84zjktmTAkuNuMzB4GxB6quGGEPXYk=",
       "System.Runtime.InteropServices.JavaScript.wasm": "sha256-BTqG+6SdvtBo0hCWCknHC4FroWiTGC6Z75+T6OPDspk=",
       "System.Text.Encodings.Web.wasm": "sha256-i/JBKaDb1tOVCV9IJN8JVgYr+48HMeyj4qtPC0dZ9zU=",
       "System.Text.Json.wasm": "sha256-0795mgxaFeYxgg43Kgd6u633bMDXyKdn3RGq7xOkzzE="

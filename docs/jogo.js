@@ -482,7 +482,9 @@ function evento(v) {
     const ox2 = +v[10], oy2 = +v[11], dx2 = ox2 + +v[12], dy2 = oy2 + +v[13], g = estado.get(+v[3]);
     teleFx.push({ p: [ox2 + so[0], oy2 + so[1]], t: performance.now() }, { p: [dx2 + so[0], dy2 + so[1]], t: performance.now() + 90 }); if (teleFx.length > 12) teleFx.splice(0, teleFx.length - 12);
     if (g) { g.rx = dx2; g.ry = dy2; g.x = dx2; g.y = dy2; }
-    som('bencao'); vistosDeEspecie = vistosDeEspecie || {}; if (!vistosDeEspecie['42']) { vistosDeEspecie['42'] = 1; aviso('O Magistrado se teleporta quando alguém encosta'); }
+    som('bencao'); vistosDeEspecie = vistosDeEspecie || {};
+    if (g && g.especie === 'Lazarus') { if (!vistosDeEspecie['42L'] && !silencio) { vistosDeEspecie['42L'] = 1; aviso('O Arcebispo foge de quem encosta · ataque de longe'); anotar('<b style="color:#e8a860">O Arcebispo</b> se teleporta para longe de quem chega perto. Ele não é imune: minions de longe (arqueiros, magos) e os seus feitiços o alcançam onde ele parar.'); } }
+    else if (!vistosDeEspecie['42']) { vistosDeEspecie['42'] = 1; aviso('O Magistrado se teleporta quando alguém encosta'); }   // antes o aviso dizia "Magistrado" também quando era o chefe do Ato 3
     return;
   }
   if (tipo === 'EfeitoAplicado' && v[14] === '41') {
