@@ -32,10 +32,11 @@ enquanto você está fora.
 - **3 dificuldades** (Normal, Pesadelo e Inferno), com resistências e imunidades crescentes.
 - **Missões de cenário** sorteadas por jogo: a porta do carniceiro, a tumba do rei, a fonte envenenada, a câmara de ossos,
   os salões dos cegos, a Fortaleza Rubra, o Poço dos Lamentos, o Relicário Profanado, a Forja do Abismo e o Canil Maldito. Missão pronta é resgatada sozinha se você
-  esquecer.
+  esquecer; missão parada há algumas descidas ganha uma dica de o que fazer.
 - **Monstros únicos** com nome e séquito, alguns com habilidade própria (como Grevalda, a Pele de Cardo, que devolve parte
   de cada golpe, ou Vorasta, a Carne que Volta, que regenera), e Campeões que surgem no meio do andar.
-- **Presságios** que mudam as regras de um andar (Horda, Chuva de cinzas, Febre do ouro, Noite sem lua...) e **11 santuários** com efeito
+  Cada chefe de ato tem uma virada na metade da luta.
+- **Presságios** que mudam as regras de um andar (Horda, Chuva de cinzas, Febre do ouro, Noite sem lua, Sinos da abadia...) e **11 santuários** com efeito
   a descobrir. Nos primeiros andares, o **Ossário esquecido** levanta um esqueleto que luta pelo grupo e o **Altar de velas** chama almas.
 - **Feitiços por livro**, como no Diablo: 12 feitiços (Golem, Muralha de Fogo, Relâmpago em Cadeia, Pedra
   Maldita, Espírito de Ossos, Lamento de Ossos...), cada leitura sobe um nível.
