@@ -1,0 +1,38 @@
+{
+  "nome": "sineiro",
+  "largura_frame": 656,
+  "altura_frame": 478,
+  "pivo_px": [
+    233,
+    59
+  ],
+  "pivo_normalizado": [
+    0.3552,
+    0.1234
+  ],
+  "pixels_por_unidade_unity": 32,
+  "direcoes": [
+    "D0",
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "sombra": true,
+  "layout": "linhas = direções (de cima para baixo, na ordem de 'direcoes'); colunas = frames",
+  "acoes": [
+    {
+      "nome": "parado",
+      "arquivo": "sineiro_parado.png",
+      "frames": 1,
+      "fps": 8,
+      "loop": true
+    },
+    {
+      "nome": "atacar",
+      "arquivo": "sineiro_atacar.png",
+      "frames": 1,
+      "fps": 8,
+      "loop": true
+    }
+  ]
+}

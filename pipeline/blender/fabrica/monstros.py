@@ -330,6 +330,7 @@ def trapos(M, pts_topo, comp, m, osso, semente=0, n=5):
 def esqueleto(variante="guerreiro"):
     arqueiro = variante == "arqueiro"
     colosso = variante == "colosso"   # o mesmo campeão, enorme: Colosso de Ossos
+    sineiro = variante == "sineiro"   # Sineiro Oco: encurvado, capuz de trapo, sino de bronze rachado preso às costas por uma canga
     elite = variante == "elite" or colosso
     B.cena_limpa()
     J = juntas()
@@ -384,7 +385,29 @@ def esqueleto(variante="guerreiro"):
                [0.012, 0.009, 0.012], osso, "canela." + l, subdiv=1)
         pe_garras(M, J, s, osso, 3)
 
-    if not arqueiro:
+    if sineiro:
+        bronze = B.mat_metal("Bronze", (0.34, 0.20, 0.07), (0.07, 0.16, 0.10), 0.45)   # bronze velho com azinhavre
+        madeira = B.mat_pano("Canga", (0.12, 0.07, 0.035), (0.03, 0.02, 0.01))
+        c = J["cabeca"]
+        M.tubo("CapuzSineiro", [c + Vector((0, 0.05, -0.06)), c + Vector((0, 0.06, 0.11)), c + Vector((0, 0.02, 0.24)), c + Vector((0, -0.05, 0.27))],
+               [(0.13, 0.11), (0.145, 0.15), (0.13, 0.14), (0.04, 0.04)], pano, "cabeca", amplitude=0.02, escala_ruido=7, semente=21)
+        pz = J["peito"].z
+        # canga de madeira sobre os ombros e o sino pendurado atrás dela
+        M.tubo("Canga", [(-0.26, 0.10, pz + 0.10), (0.0, 0.13, pz + 0.14), (0.26, 0.10, pz + 0.10)], [(0.03, 0.04)] * 3, madeira, "peito", subdiv=1, amplitude=0.004, semente=22)
+        topo = Vector((0, 0.24, pz + 0.12))
+        M.tubo("Sino", [topo, topo + Vector((0, 0.01, -0.10)), topo + Vector((0, 0.02, -0.22)), topo + Vector((0, 0.02, -0.30))],
+               [0.07, 0.11, 0.16, 0.19], bronze, "peito", subdiv=1, amplitude=0.006, escala_ruido=10, semente=23)
+        M.tubo("SinoBorda", [(topo.x + 0.19 * math.cos(a), topo.y + 0.02 + 0.19 * math.sin(a), topo.z - 0.30) for a in
+                             [math.radians(x) for x in range(0, 361, 30)]], [0.016] * 13, bronze, "peito", subdiv=1)
+        M.esfera("Badalo", topo + Vector((0, 0.02, -0.33)), (0.04, 0.04, 0.05), ferro, "peito", segs=8, aneis=6)
+        M.tubo("Corrente", [(0.0, 0.13, pz + 0.14), topo + Vector((0, 0, 0.03))], [0.012, 0.012], ferro, "peito", subdiv=0)
+        for s2 in (1, -1):   # cordas cruzando o peito
+            M.tubo("CordaSino", [(s2 * 0.22, 0.10, pz + 0.10), (s2 * 0.14, -0.12, pz - 0.02), (-s2 * 0.12, -0.11, pz - 0.20)], [0.012] * 3, couro, "peito", subdiv=1)
+        # martelo de bronze curto na mão direita
+        h = J["mao.R"] + Vector((0, -0.01, 0.02))
+        M.tubo("MarteloCabo", [h + Vector((0, 0.10, 0)), h + Vector((0, -0.34, 0))], [0.016, 0.016], madeira, "mao.R", subdiv=0)
+        M.esfera("MarteloCabeca", h + Vector((0, -0.36, 0)), (0.06, 0.05, 0.05), bronze, "mao.R", segs=8, aneis=6)
+    if not arqueiro and not sineiro:
         # equipamento: ombreira enferrujada com espinhos, tiras de couro, tanga rasgada, elmo quebrado
         om = J["ombro.R"]
         M.esfera("Ombreira", om + Vector((-0.02, 0, 0.03)), (0.10, 0.10, 0.075), ferro, "peito", segs=12, aneis=8, amplitude=0.008, semente=3)
@@ -401,7 +424,7 @@ def esqueleto(variante="guerreiro"):
     M.esfera("Fivela", (0, -0.105, zc - 0.02), (0.035, 0.012, 0.035), ferro, "quadril", segs=8, aneis=6)
     trapos(M, [(-0.11, -0.10, zc), (-0.04, -0.115, zc), (0.04, -0.115, zc), (0.11, -0.10, zc)], 0.42, pano, "quadril", 1)
     trapos(M, [(0.11, 0.13, zc), (0.0, 0.145, zc), (-0.11, 0.13, zc)], 0.50, pano, "quadril", 5)
-    if arqueiro:
+    if arqueiro and not sineiro:
         # capuz de trapo, aljava com flechas nas costas, arco longo de osso e tendão
         c = J["cabeca"]
         M.tubo("CapuzTrapo", [c + Vector((0, 0.04, -0.05)), c + Vector((0, 0.05, 0.12)), c + Vector((0, 0.01, 0.25)), c + Vector((0, -0.06, 0.29))],
@@ -420,7 +443,7 @@ def esqueleto(variante="guerreiro"):
         M.tubo("Corda", [cima, baixo], [0.003, 0.003], couro, "mao.L", subdiv=0)
         for k in (cima, baixo):
             M.cone("ArcoPonta", k, k + Vector((0, 0.07, 0.05 if k is cima else -0.05)), 0.012, osso, "mao.L", segs=4)
-    else:
+    elif not sineiro:
         # elmo aberto, amassado, com crista
         tc = J["cabeca"] + Vector((0, 0.02, 0.165))
         M.tubo("ElmoAro", [(tc.x + 0.118 * math.cos(a), tc.y + 0.135 * math.sin(a), tc.z - 0.01) for a in
@@ -466,6 +489,8 @@ def esqueleto(variante="guerreiro"):
             "coxa.L": (8, 4, 0), "canela.L": (-12, 0, 0), "coxa.R": (-4, 4, 0), "canela.R": (-8, 0, 0)}
     if arqueiro:
         base.update({"braco.L": (35, 10, 0), "antebraco.L": (30, 0, 0)})
+    if sineiro:   # encurvado pelo peso do sino
+        base.update({"coluna": (24, 0, 0), "peito": (18, 0, 0), "cabeca": (-22, 0, 0)})
     anim_parado(rig, base)
     anim_andar(rig, base)
     if arqueiro:
@@ -481,6 +506,10 @@ def esqueleto(variante="guerreiro"):
     if arqueiro:
         acoes[2] = {"nome": "atacar", "acao_blender": "Atacar", "lista_frames": [1, 5, 8, 11, 14, 16], "fps": 10, "loop": False}
     return rig, "Parado", acoes, {"altura_px": 168 if colosso else 110 if elite else 96}
+
+
+def sineiro():
+    return esqueleto("sineiro")
 
 
 def esqueleto_elite():
@@ -1152,7 +1181,7 @@ def cao_de_cripta(variante="cao"):
     return rig, "Parado", acoes, {"altura_px": 68 if res else 54}
 
 
-MONSTROS = {"esqueleto": esqueleto, "zumbi": zumbi, "diabrete": diabrete, "necromante": necromante,
+MONSTROS = {"esqueleto": esqueleto, "sineiro": sineiro, "zumbi": zumbi, "diabrete": diabrete, "necromante": necromante,
             "arqueiroossudo": arqueiro_ossudo, "acolitocaido": acolito_caido,
             "abadessacosturada": abadessa, "caodecripta": cao_de_cripta, "esqueleto_elite": esqueleto_elite,
             "necromante_foice": lambda: necromante("foice"),
