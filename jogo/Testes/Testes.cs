@@ -2257,6 +2257,22 @@ namespace Necro.Testes
                 Afirmar(v66 && s2.Resultado.Lacos > 0 && puxado != null && puxado.Faccao == Faccao.Inimigo && Vec2.Dist2(puxado.Pos, li.Pos) < 4f, "o Laçador erguido puxou um inimigo para perto");
             });
 
+            Teste("Luvas do Laço Sangrento: Únicas do andar 14; o inimigo puxado pelo Laçador erguido fica exposto e sofre +40% dos minions", () =>
+            {
+                var d = Unicos.Obter(18); Afirmar(d != null && d.Tipo == TipoItem.Luvas && d.AndarMinimo == 14 && !d.SoDeMissao, "dados do Único");
+                var c = new ConfigJogo { ObjetosPorSala = 0, MissoesDeCenario = false };
+                var p = ProgressoCom(EspecieId.Lacador, EspecieId.Esqueleto); Equipamento.Equipar(p, Unicos.Gerar(new Rng(5), c, 15, d));
+                var s = new Simulacao(c, p, 3, ModoExpedicao.Avancar, 2);
+                var li = s.Entidades.Find(e => e.Faccao == Faccao.Minion && e.Especie == EspecieId.Lacador);
+                var m = s.Entidades.Find(e => e.Faccao == Faccao.Minion && e.Especie == EspecieId.Esqueleto);
+                s.CriarInimigo(EspecieId.ArqueiroOssudo, li.Pos + new Vec2(5f, 0f));
+                Entidade puxado = null; for (int k = 0; k < 100 && puxado == null; k++) { s.Tick(); foreach (var ev in s.Eventos) if (ev.Tipo == TipoEvento.EfeitoAplicado && ev.Extra == 66) puxado = s.Entidades.Find(e => e.Id == ev.Alvo); }
+                Afirmar(puxado != null && puxado.ExpostoAte > s.TickAtual * 0.1f, "o puxado ficou exposto");
+                puxado.VidaMax = puxado.Vida = 1e6f;
+                float com = s.CausarDano(m, puxado, 100f, TipoDano.Fisico, false); puxado.ExpostoAte = 0f; float sem = s.CausarDano(m, puxado, 100f, TipoDano.Fisico, false);
+                Afirmar(com > sem * 1.35f && com < sem * 1.45f, "exposto: " + sem.ToString("0.0") + " -> " + com.ToString("0.0"));
+            });
+
             Teste("Santuário Rachado: entra no sorteio com o código 14 (sem colidir com as portas 11–13)", () =>
             {
                 bool viu14 = false, viuPorta = false;

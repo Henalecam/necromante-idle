@@ -761,7 +761,7 @@ namespace Necro.Nucleo
             if (melhor == null) return false;
             Vec2 de = melhor.Pos, dir = (melhor.Pos - l.Pos).Normalizado; if (dir.X == 0f && dir.Y == 0f) dir = new Vec2(1f, 0f);
             melhor.Pos = Limitar(l.Pos + dir * Cfg.LacadorPara); melhor.PreparandoGolpe = 0f; melhor.TempoAcao = Math.Max(melhor.TempoAcao, 0.3f);
-            if (alvos == Faccao.Inimigo) Resultado.Lacos++;
+            if (alvos == Faccao.Inimigo) { Resultado.Lacos++; if (Bonus.Unico[18]) melhor.ExpostoAte = TickAtual * DT + Cfg.LacoExposto; }
             Emitir(new EventoSim { Tipo = TipoEvento.EfeitoAplicado, Extra = codigo, Alvo = melhor.Id, Origem = l.Id, Pos = de, Dir = melhor.Pos - de });
             return true;
         }
