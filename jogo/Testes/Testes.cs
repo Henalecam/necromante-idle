@@ -2251,8 +2251,9 @@ namespace Necro.Testes
                 var li = s2.Entidades.Find(e => e.Faccao == Faccao.Minion && e.Especie == EspecieId.Lacador);
                 var z = s2.CriarInimigo(EspecieId.ArqueiroOssudo, li.Pos + new Vec2(5f, 0f));
                 bool v66 = false; Entidade puxado = null; for (int k = 0; k < 100 && !v66; k++) { s2.Tick(); foreach (var ev in s2.Eventos) if (ev.Tipo == TipoEvento.EfeitoAplicado && ev.Extra == 66) { v66 = true; puxado = s2.Entidades.Find(e => e.Id == ev.Alvo); } }
-                int vistos = 0; for (ulong sm = 1; sm <= 6; sm++) { var p3 = ProgressoCom(EspecieId.ColossoDeOssos, EspecieId.ColossoDeOssos, EspecieId.ArqueiroOssudo); p3.NivelNecromante = 60; foreach (var m in p3.Minions) m.Nivel = 30; var s3 = new Simulacao(c, p3, sm, ModoExpedicao.Avancar, 16) { LimiteDeAndares = 1 }; for (int k = 0; k < 20000 && !s3.Encerrada; k++) { s3.Tick(); foreach (var ev in s3.Eventos) if (ev.Tipo == TipoEvento.EntidadeSurgiu && ev.Especie == EspecieId.Lacador) vistos++; } }
-                Console.WriteLine("        (Laçadores no andar 16, 6 sementes: " + vistos + ")");
+                int vistos = 0, andares = 0, comLacador = 0; for (int an = 14; an <= 29; an++) for (ulong sm = 1; sm <= 3; sm++) { andares++; int antes = vistos; var p3 = ProgressoCom(EspecieId.ColossoDeOssos, EspecieId.ColossoDeOssos, EspecieId.ArqueiroOssudo); p3.NivelNecromante = 90; p3.PoderNecromantico = 6000f; foreach (var m in p3.Minions) m.Nivel = 30; var s3 = new Simulacao(c, p3, sm, ModoExpedicao.Avancar, an) { LimiteDeAndares = 1 }; for (int k = 0; k < 20000 && !s3.Encerrada; k++) { s3.Tick(); foreach (var ev in s3.Eventos) if (ev.Tipo == TipoEvento.EntidadeSurgiu && ev.Especie == EspecieId.Lacador) vistos++; } if (vistos > antes) comLacador++; }
+                Console.WriteLine("        (Laçadores nos andares 14–29, 3 sementes cada: " + vistos + " em " + comLacador + " de " + andares + " andares)");
+                Afirmar(comLacador >= 4, "o Laçador inimigo aparece no Ato 2 e no Ato 3 (" + comLacador + " de " + andares + " andares)");   // ciclo 295: com AndarMinimo 14 (que conta dentro do ato) ele nunca aparecia
                 Afirmar(v66 && s2.Resultado.Lacos > 0 && puxado != null && puxado.Faccao == Faccao.Inimigo && Vec2.Dist2(puxado.Pos, li.Pos) < 4f, "o Laçador erguido puxou um inimigo para perto");
             });
 
