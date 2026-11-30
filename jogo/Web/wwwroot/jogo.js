@@ -1752,6 +1752,27 @@ function desenhar(dt) {
       ctx.restore();
     }
   }
+  // chefe do Ato 4: abaixo de metade, arde por dentro — o chão vira brasa de baixo para cima e cinzas caem por toda a arena (só apresentação)
+  if (chefe && !campeao && chefe.especie === 'Diablo' && chefe.vida < 0.5 && !faseChefe.has(chefe.id)) {
+    faseChefe.add(chefe.id); faseFx = { t0: performance.now(), sem: chefe.id * 17 + 9, tipo: 3 };
+    if (!silencio) { aviso('Diablo arde por dentro · o chão vira brasa'); anotar('<b style="color:#ff7a3a">Diablo</b> ardeu por dentro na metade da luta: o chão da sala virou brasa e choveu cinza.'); som('chefe'); tremor = Math.max(tremor, 0.6); clarao = Math.max(clarao, 0.35); }
+  }
+  if (faseFx && faseFx.tipo === 3) {
+    const k = (performance.now() - faseFx.t0) / 3200;
+    if (k >= 1) faseFx = null; else {
+      const sobe = Math.min(1, k * 2.2), some = k > 0.7 ? (1 - k) / 0.3 : 1; ctx.save();
+      const g = ctx.createLinearGradient(0, alt, 0, alt * (1 - 0.75 * sobe));
+      g.addColorStop(0, `rgba(255,90,20,${0.42 * some})`); g.addColorStop(0.6, `rgba(160,30,10,${0.22 * some})`); g.addColorStop(1, 'rgba(120,20,10,0)');
+      ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(0, 0, larg, alt); ctx.globalCompositeOperation = 'source-over';
+      let sm = faseFx.sem; const r01 = () => { sm = (sm * 1103515245 + 12345) & 0x7fffffff; return sm / 0x7fffffff; };
+      for (let i = 0; i < 70; i++) {   // cinzas: cada floco com coluna, atraso e balanço próprios
+        const x0 = r01() * larg, atraso = r01() * 0.4, vel = 0.6 + r01() * 0.6, tam = 1 + r01() * 2.2, q = (k - atraso) * vel; if (q <= 0) continue;
+        const y = (q * alt * 1.3) % (alt + 20) - 10, x = x0 + Math.sin(q * 9 + i) * larg * 0.015;
+        ctx.globalAlpha = 0.75 * some; ctx.fillStyle = i % 5 === 0 ? '#ff9a4a' : '#9a9088'; ctx.fillRect(x, y, tam, tam);
+      }
+      ctx.restore();
+    }
+  }
   if (faseFx && faseFx.tipo === 1) {
     const k = (performance.now() - faseFx.t0) / 2600;
     if (k >= 1) faseFx = null; else {
