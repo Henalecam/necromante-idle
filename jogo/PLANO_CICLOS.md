@@ -554,3 +554,5 @@ Dono pediu ciclos a cada 5 minutos.
   3. Começo no celular: aviso grande, dica de toque e toast de missão às vezes aparecem juntos por cima da arena nos 2 primeiros minutos.
   4. Painel da direita no desktop é denso para quem começa (números por aliado e por inimigo), mas já dobra depois de 6/5 linhas; deixei como está.
   5. Fim de jogo (Ato 4) não é verificável no navegador com os cheats atuais (o exército de teste não chega ao poder recomendado); os testes do core cobrem a luta.
+
+- **301** (15:02): HUD, item 3 da lista do 300. Fila simples: enquanto o aviso grande está na tela, a dica de toque (#licao, inclusive o "Missão cumprida") espera e não conta tempo de vista; aparece quando o aviso some. Jogo novo a 390 px (8 capturas de 18 s): nenhuma captura com os dois juntos, e as dicas seguem aparecendo (interromper golpe, curar aliado). teste_web4 sem erros. Publicado 1796061746-62d0.

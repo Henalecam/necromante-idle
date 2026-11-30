@@ -821,7 +821,8 @@ function atualizarLicao() {
     atualizarLicao.ultimaT = agora;
     if (!pronta) atualizarLicao.prontaT = 0; else if (!atualizarLicao.prontaT) atualizarLicao.prontaT = agora;
     else if (agora - atualizarLicao.prontaT > 40000 && J) { atualizarLicao.prontaT = 0; aprendeu('resgatar'); if (J.Resgatar()) { aviso('Prêmio da missão resgatado'); anotar('O prêmio da missão foi resgatado sozinho. Da próxima vez, toque em <b>Resgatar</b> para levá-lo na hora.'); salvar(); atualizarPainel(true); } } }
-  const l = !silencio && velocidade > 0 ? LICOES.find(([k, , cond]) => !licoes[k] && cond()) : null, c = $('licao'), tx = l ? l[1] : '', agoraL = performance.now();
+  const avisoNaTela = performance.now() < (aviso.ate || 0);   // fila: a dica de toque espera o aviso grande sumir, para não cobrir a arena com os dois
+  const l = !silencio && velocidade > 0 && !avisoNaTela ? LICOES.find(([k, , cond]) => !licoes[k] && cond()) : null, c = $('licao'), tx = l ? l[1] : '', agoraL = performance.now();
   if (l && licaoT0) { licaoVista[l[0]] = (licaoVista[l[0]] || 0) + Math.min(1000, agoraL - licaoT0); if (licaoVista[l[0]] > 20000) aprendeu(l[0]); }   // dica vista por 20 s sai sozinha: quem só assiste não fica com ela grudada
   licaoT0 = agoraL;
   if (c.textContent !== tx) { c.textContent = tx; c.hidden = !tx; }
