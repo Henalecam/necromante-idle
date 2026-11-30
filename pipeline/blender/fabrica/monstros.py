@@ -758,6 +758,8 @@ def necromante(variante="necromante"):
     aparicao = variante == "aparicao"   # espectro: manto que brilha frio, sem arma
     carcereiro = variante == "carcereiro"   # chefe do Ato 2: manto negro-violeta, correntes, cajado-gaiola com alma roxa
     carpideira = variante == "carpideira"   # Carpideira: véu longo cinza-azulado, mãos juntas com um lenço, sem arma nem ossos à mostra
+    arauto = variante == "arauto"           # Arauto de Cinzas: manto carvão chamuscado, estandarte rasgado nas costas, braseiro na mão
+    simples = carpideira or arauto          # sem coroa, ombreiras, caveirinhas nem cajado do necromante
     B.cena_limpa()
     J = juntas(tronco=1.05, ombros=1.05)
     extras = {"cajado": (J["mao.R"] + Vector((0, -0.02, 0.03)), J["mao.R"] + Vector((0, -0.02, 0.5)), "mao.R")}
@@ -791,6 +793,10 @@ def necromante(variante="necromante"):
         olho = B.mat_emissao("OlhoViolet", (0.7, 0.3, 1.0), 45.0)
         alma = B.mat_emissao("AlmaRoxa", (0.6, 0.25, 1.0), 18.0)
 
+    if arauto:
+        manto = B.mat_pano("MantoChamuscado", (0.07, 0.06, 0.055), (0.22, 0.07, 0.02))
+        forro = B.mat_pano("Estandarte", (0.30, 0.06, 0.03), (0.06, 0.02, 0.01))
+        olho = B.mat_emissao("OlhoCinza", (1.0, 0.55, 0.15), 30.0)
     if carpideira:
         manto = B.mat_pano("VeuLuto", (0.16, 0.19, 0.24), (0.03, 0.035, 0.05))
         forro = B.mat_pano("LinhoPalido", (0.50, 0.50, 0.52), (0.12, 0.12, 0.14))
@@ -820,13 +826,13 @@ def necromante(variante="necromante"):
     zc = q.z + 0.10
     M.tubo("Cinto", [(0.165 * math.cos(a), 0.01 + 0.135 * math.sin(a), zc) for a in [math.radians(x) for x in range(-90, 271, 40)]],
            [(0.014, 0.03)] * 10, madeira, "quadril", subdiv=1)
-    for i, a in enumerate((-125, -90, -55) if not carpideira else ()):
+    for i, a in enumerate((-125, -90, -55) if not simples else ()):
         ar = math.radians(a)
         p = Vector((0.175 * math.cos(ar), 0.01 + 0.145 * math.sin(ar), zc - 0.06))
         M.esfera("Caveirinha", p, (0.04, 0.042, 0.045), osso, "quadril", segs=8, aneis=6)
         M.esfera("CavOlhoE", p + Vector((0.014 + 0.01 * math.cos(ar), -0.034, 0.008)), (0.010, 0.008, 0.012), preto, "quadril", segs=6, aneis=4)
         M.esfera("CavOlhoD", p + Vector((-0.014 + 0.01 * math.cos(ar), -0.034, 0.008)), (0.010, 0.008, 0.012), preto, "quadril", segs=6, aneis=4)
-    if not carpideira:
+    if not simples:
       M.tubo("Frasco", [(0.16, -0.06, zc - 0.03), (0.165, -0.065, zc - 0.13)], [0.02, 0.028], alma, "quadril", subdiv=1)
 
     # capuz fundo, rosto de caveira lá dentro, coroa de espinhos de osso
@@ -836,7 +842,7 @@ def necromante(variante="necromante"):
     for s in (1, -1):
         M.tubo("CapuzAba", B.curva(c + Vector((s * 0.11, -0.03, -0.04)), c + Vector((s * 0.15, -0.13, 0.12)), c + Vector((0, -0.14, 0.29)), 6),
                [(0.03, 0.05), (0.03, 0.06), (0.03, 0.06), (0.028, 0.055), (0.025, 0.05), (0.02, 0.04)], manto, "cabeca", subdiv=1, amplitude=0.008, semente=7 + s)
-    if not acolito and not carpideira:
+    if not acolito and not simples:
         for i, a in enumerate((-60, -30, 0, 30, 60)):
             ar = math.radians(a)
             b0 = c + Vector((math.sin(ar) * 0.13, -0.11 + abs(a) * 0.0012, 0.27 - abs(a) * 0.0012))
@@ -846,7 +852,7 @@ def necromante(variante="necromante"):
 
     for s, l in ((1, "L"), (-1, "R")):
         om, ct, pu = J["ombro." + l], J["cotovelo." + l], J["pulso." + l]
-        if not acolito and not carpideira:
+        if not acolito and not simples:
             # ombreiras de costela e crânio de besta
             M.esfera("Ombreira", om + Vector((s * 0.02, 0, 0.04)), (0.115, 0.105, 0.07), osso, "peito", amplitude=0.012, escala_ruido=8, semente=10 + s)
             for k, a in enumerate((-50, 0, 50)):
@@ -881,7 +887,7 @@ def necromante(variante="necromante"):
 
         # cajado: haste torta, caveira com chifres no topo, chama de alma, costelas em gaiola
         h = J["mao.R"] + Vector((0, -0.02, 0.03))
-        if aparicao or carpideira:
+        if aparicao or simples:
             pass      # mãos vazias: ataca com rajadas de sombra
         elif foice:
             # foice de guerra: haste longa de madeira negra, lâmina larga e curva suja de sangue, contrapeso de caveira
@@ -897,12 +903,24 @@ def necromante(variante="necromante"):
             M.tubo("AnelFoice", [(h.x + 0.03 * math.cos(a), h.y + 0.03 * math.sin(a), h.z + 0.80) for a in [math.radians(x) for x in range(0, 361, 60)]], [0.009] * 7, ouro, "cajado", subdiv=1)
             for zz in (-0.76, -0.70):
                 M.cone("PontaFoice", h + Vector((0, 0, zz)), h + Vector((0, 0, zz - 0.10)), 0.02, aco, "cajado", segs=5)
+        if arauto:
+            # haste com estandarte rasgado presa às costas e braseiro aceso na mão direita
+            ferro_a = B.mat_metal("FerroAsh", qtd=0.5)
+            brasa = B.mat_emissao("BrasaArauto", (1.0, 0.45, 0.08), 16.0)
+            pz = J["peito"].z
+            M.tubo("HasteEstandarte", [(0.0, 0.16, q.z - 0.10), (0.0, 0.17, pz + 0.70)], [0.016, 0.014], madeira, "peito", subdiv=0)
+            M.tubo("TravessaEstandarte", [(-0.20, 0.17, pz + 0.62), (0.20, 0.17, pz + 0.62)], [0.012, 0.012], madeira, "peito", subdiv=0)
+            M.membrana("Estandarte", [(-0.20, 0.18, pz + 0.62), (0.20, 0.18, pz + 0.62), (0.18, 0.20, pz + 0.18), (0.06, 0.20, pz + 0.30), (-0.02, 0.20, pz + 0.12), (-0.12, 0.20, pz + 0.26), (-0.19, 0.20, pz + 0.16)], forro, "peito", amplitude=0.015, semente=81)
+            hb = J["mao.R"]
+            M.tubo("BraseiroCorrente", [hb, hb + Vector((0, -0.02, -0.16))], [0.005, 0.005], ferro_a, "mao.R", subdiv=0)
+            M.esfera("Braseiro", hb + Vector((0, -0.02, -0.22)), (0.07, 0.07, 0.05), ferro_a, "mao.R", segs=10, aneis=6)
+            M.esfera("BraseiroBrasa", hb + Vector((0, -0.02, -0.19)), (0.055, 0.055, 0.03), brasa, "mao.R", segs=8, aneis=6, amplitude=0.01, escala_ruido=20, semente=82)
         if carpideira:
             # véu que desce da cabeça até o chão pela frente e lenço claro preso nas mãos juntas
             M.membrana("VeuFrente", [c + Vector((-0.14, -0.10, 0.20)), c + Vector((0.14, -0.10, 0.20)), c + Vector((0.16, -0.17, -0.10)), c + Vector((0.12, -0.18, -0.30)), c + Vector((-0.12, -0.18, -0.30)), c + Vector((-0.16, -0.17, -0.10))], manto, "cabeca", amplitude=0.01, semente=71)
             mL, mR = J["mao.L"], J["mao.R"]
             M.membrana("Lenco", [mL + Vector((0, -0.02, 0.02)), mR + Vector((0, -0.02, 0.02)), (mL + mR) / 2 + Vector((0.06, -0.05, -0.22)), (mL + mR) / 2 + Vector((-0.06, -0.04, -0.26))], forro, "mao.L", amplitude=0.01, semente=72)
-        if not foice and not aparicao and not carpideira:
+        if not foice and not aparicao and not simples:
             haste = [h + Vector((0, 0.0, -0.78)), h + Vector((0.01, 0.01, -0.3)), h, h + Vector((-0.012, 0, 0.45)), h + Vector((0.0, 0, 0.92))]
             M.tubo("Haste", haste, [0.012, 0.02, 0.022, 0.02, 0.024], madeira, "cajado", subdiv=1, amplitude=0.006, escala_ruido=12, semente=21)
             topo = h + Vector((0, 0, 0.92))
@@ -934,11 +952,15 @@ def necromante(variante="necromante"):
     anim_morrer(rig, base)
     acoes = [dict(a) for a in ACOES_PADRAO if foice or a["nome"] != "atacar"]
     acoes.insert(2, {"nome": "conjurar", "acao_blender": "Conjurar", "lista_frames": [1, 4, 7, 11, 15, 19], "fps": 12, "loop": False})
-    return rig, "Parado", acoes, {"altura_px": 96 if acolito else 100 if aparicao else 150 if carcereiro else 90 if carpideira else 104}
+    return rig, "Parado", acoes, {"altura_px": 96 if acolito else 100 if aparicao else 150 if carcereiro else 90 if carpideira else 98 if arauto else 104}
 
 
 def carpideira():
     return necromante("carpideira")
+
+
+def arautodecinzas():
+    return necromante("arauto")
 
 
 def acolito_caido():
@@ -1220,7 +1242,7 @@ def cao_de_cripta(variante="cao"):
     return rig, "Parado", acoes, {"altura_px": 68 if res else 54}
 
 
-MONSTROS = {"esqueleto": esqueleto, "sineiro": sineiro, "lacador": lacador, "carpideira": carpideira, "zumbi": zumbi, "diabrete": diabrete, "necromante": necromante,
+MONSTROS = {"esqueleto": esqueleto, "sineiro": sineiro, "lacador": lacador, "carpideira": carpideira, "arautodecinzas": arautodecinzas, "zumbi": zumbi, "diabrete": diabrete, "necromante": necromante,
             "arqueiroossudo": arqueiro_ossudo, "acolitocaido": acolito_caido,
             "abadessacosturada": abadessa, "caodecripta": cao_de_cripta, "esqueleto_elite": esqueleto_elite,
             "necromante_foice": lambda: necromante("foice"),
