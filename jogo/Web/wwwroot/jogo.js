@@ -1724,7 +1724,26 @@ function desenhar(dt) {
     faseChefe.add(chefe.id); faseFx = { t0: performance.now(), sem: chefe.id * 7 + 3 };
     if (!silencio) { aviso('A Abadessa rasga as costuras · algo acorda nela'); anotar('<b style="color:#ff8a6a">A Abadessa Costurada</b> rasgou as costuras na metade da luta. Ela bate igual, mas não vai cair quieta.'); som('chefe'); tremor = Math.max(tremor, 0.55); clarao = Math.max(clarao, 0.25); }
   }
-  if (faseFx) {
+  // Carcereiro de Almas (chefe do Ato 2): abaixo de metade, solta as almas que guardava — anéis roxos que se abrem e correntes que arrebentam (só apresentação)
+  if (chefe && !campeao && chefe.especie === 'CarcereiroDeAlmas' && chefe.vida < 0.5 && !faseChefe.has(chefe.id)) {
+    faseChefe.add(chefe.id); faseFx = { t0: performance.now(), sem: chefe.id * 11 + 5, tipo: 1 };
+    if (!silencio) { aviso('O Carcereiro abre as celas · as almas presas gritam'); anotar('<b style="color:#c49aff">O Carcereiro de Almas</b> abriu as celas na metade da luta: as almas que ele guardava fogem uivando.'); som('chefe'); tremor = Math.max(tremor, 0.4); clarao = Math.max(clarao, 0.2); }
+  }
+  if (faseFx && faseFx.tipo === 1) {
+    const k = (performance.now() - faseFx.t0) / 2600;
+    if (k >= 1) faseFx = null; else {
+      ctx.save(); ctx.strokeStyle = '#a070ff'; ctx.shadowColor = '#c49aff'; ctx.shadowBlur = 10; const cx = larg / 2, cy = alt * 0.6;
+      for (let a = 0; a < 3; a++) { const kk = k * 1.4 - a * 0.22; if (kk <= 0 || kk >= 1) continue; ctx.globalAlpha = (1 - kk) * 0.8; ctx.lineWidth = Math.max(1.5, larg / 240) * (1 - kk * 0.6); ctx.beginPath(); ctx.ellipse(cx, cy, larg * 0.5 * kk, alt * 0.22 * kk, 0, 0, 7); ctx.stroke(); }
+      let sm = faseFx.sem; const r01 = () => { sm = (sm * 1103515245 + 12345) & 0x7fffffff; return sm / 0x7fffffff; };
+      ctx.globalAlpha = Math.max(0, 1 - k * 1.6) * 0.9; ctx.lineWidth = Math.max(1, larg / 360); ctx.strokeStyle = '#8a8aa8'; ctx.shadowBlur = 0;
+      for (let c = 0; c < 4; c++) {   // correntes: elos que se afastam do centro e se partem
+        const ang = c * Math.PI / 2 + 0.5 + r01() * 0.3, dist = larg * (0.06 + k * 0.3);
+        for (let e = 0; e < 5; e++) { const d = dist + e * larg * 0.025, ex = cx + Math.cos(ang) * d, ey = cy + Math.sin(ang) * d * 0.45; ctx.beginPath(); ctx.ellipse(ex, ey, larg * 0.011, larg * 0.006, ang + (e % 2) * 1.57, 0, 7); ctx.stroke(); }
+      }
+      ctx.restore();
+    }
+  }
+  if (faseFx && !faseFx.tipo) {
     const k = (performance.now() - faseFx.t0) / 2600;
     if (k >= 1) faseFx = null; else {
       ctx.save(); ctx.globalAlpha = (1 - k) * 0.85; ctx.strokeStyle = '#c8202a'; ctx.shadowColor = '#ff3a2a'; ctx.shadowBlur = 8; ctx.lineWidth = Math.max(1.5, larg / 260);
