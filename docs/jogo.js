@@ -818,7 +818,7 @@ let camX = 0, camY = 0, salaSuja = false, mapa = [], dica = true, dicaMarca = tr
 // ---- masmorra: salas, objeto da sala, ambiente do chefe ----
 const SALAS = [['⚔', 'Combate'], ['☠', 'Elite'], ['♛', 'Chefe'], ['▣', 'Baú'], ['✦', 'Santuário'], ['☥', 'Almas presas'], ['‼', 'Emboscada'], ['♨', 'Fonte'], ['?', 'Nível secreto'], ['$', 'Mercador'], ['†', 'Altar de sangue'], ['·', 'Câmara vazia'], ['▲', 'Armadilha'], ['▩', 'Cofre trancado'], ['⚒', 'Forja de ossos'], ['◍', 'Ninho'], ['▤', 'Biblioteca'], ['☣', 'Fosso de monstros'], ['⛓', 'Sala de tortura'], ['⚔', 'Arsenal'], ['🜏', 'Porta do Açougueiro'], ['♚', 'Tumba do Rei'], ['♒', 'Fonte envenenada'], ['☗', 'Câmara de Ossos'], ['◉', 'Salões dos Cegos'], ['⚑', 'Fortaleza Rubra'], ['◎', 'Poço dos Lamentos'], ['✠', 'Relicário Profanado'], ['⚒', 'Forja do Abismo'], ['⚱', 'Ossário esquecido'], ['ψ', 'Canil Maldito'], ['✟', 'Altar de velas']];
 let chaveCofre = [-1, false];
-const faseChefe = new Set(); let faseFx = null;   // fase da Abadessa já anunciada (por id) e o efeito do chão rachando
+const faseChefe = new Set(); let faseFx = null; window.__faseFx = (t) => { faseFx = { t0: performance.now(), sem: 99, tipo: t || 0 }; };   // testes de tela: desenha o efeito da fase sem esperar a luta   // fase da Abadessa já anunciada (por id) e o efeito do chão rachando
 let patRota = [], patAlvo = -1, patGeo = '';
 let patrulha = null, patPos = null;   // patrulha errante: {sala, especies}; patPos = onde ela está desenhada no mundo (anda até a sala nova)   // [sala de combate que guarda a chave do cofre, já foi pega]
 const AMBIENTES = [null, ['Lava', 'erupções queimam quem estiver em cima, dos dois lados'], ['Névoa pútrida', 'todos perdem vida aos poucos e as curas rendem menos'], ['Geada', 'de tempos em tempos, unidades dos dois lados congelam'], ['Desabamento', 'pedras caem do teto sobre os dois lados, pequenas e frequentes']];
@@ -1728,6 +1728,27 @@ function desenhar(dt) {
   if (chefe && !campeao && chefe.especie === 'CarcereiroDeAlmas' && chefe.vida < 0.5 && !faseChefe.has(chefe.id)) {
     faseChefe.add(chefe.id); faseFx = { t0: performance.now(), sem: chefe.id * 11 + 5, tipo: 1 };
     if (!silencio) { aviso('O Carcereiro abre as celas · as almas presas gritam'); anotar('<b style="color:#c49aff">O Carcereiro de Almas</b> abriu as celas na metade da luta: as almas que ele guardava fogem uivando.'); som('chefe'); tremor = Math.max(tremor, 0.4); clarao = Math.max(clarao, 0.2); }
+  }
+  // chefe do Ato 3: abaixo de metade, apaga as velas — um anel de chamas em volta do centro se apaga uma a uma e a escuridão fecha das bordas (só apresentação)
+  if (chefe && !campeao && chefe.especie === 'Lazarus' && chefe.vida < 0.5 && !faseChefe.has(chefe.id)) {
+    faseChefe.add(chefe.id); faseFx = { t0: performance.now(), sem: chefe.id * 13 + 7, tipo: 2 };
+    if (!silencio) { aviso('O Arcebispo apaga as velas · a escuridão fecha o cerco'); anotar('<b style="color:#e8a860">O Arcebispo</b> apagou as velas na metade da luta: por um instante, só a luz do necromante sobrou.'); som('chefe'); tremor = Math.max(tremor, 0.3); }
+  }
+  if (faseFx && faseFx.tipo === 2) {
+    const k = (performance.now() - faseFx.t0) / 3000;
+    if (k >= 1) faseFx = null; else {
+      const cx = larg / 2, cy = alt * 0.6, n = 12; ctx.save();
+      const fecha = Math.sin(Math.PI * k);   // fecha e reabre
+      const g = ctx.createRadialGradient(cx, cy, Math.max(larg, alt) * (0.55 - 0.35 * fecha), cx, cy, Math.max(larg, alt) * (0.75 - 0.3 * fecha));
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${0.85 * fecha})`); ctx.fillStyle = g; ctx.fillRect(0, 0, larg, alt);
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2, vx = cx + Math.cos(a) * larg * 0.36, vy = cy + Math.sin(a) * alt * 0.17, apaga = i / n * 0.7;
+        ctx.fillStyle = '#d8ccb0'; ctx.fillRect(vx - 2, vy - 10, 4, 10);
+        if (k < apaga) { const fl = 1 + 0.2 * Math.sin(tempoSim * 11 + i); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,170,60,0.3)'; ctx.beginPath(); ctx.arc(vx, vy - 14, 8 * fl, 0, 7); ctx.fill(); ctx.fillStyle = '#ffd890'; ctx.beginPath(); ctx.ellipse(vx, vy - 14, 2, 4.5 * fl, 0, 0, 7); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
+        else if (k < apaga + 0.15) { ctx.globalAlpha = 1 - (k - apaga) / 0.15; ctx.fillStyle = '#8a8070'; ctx.beginPath(); ctx.arc(vx + (k - apaga) * 30, vy - 18 - (k - apaga) * 80, 3, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }   // fumaça
+      }
+      ctx.restore();
+    }
   }
   if (faseFx && faseFx.tipo === 1) {
     const k = (performance.now() - faseFx.t0) / 2600;
