@@ -234,7 +234,7 @@ public static partial class Jogo
         for (int e = 1; e < TabelaEspecies.Total; e++)
         {
             var id = (EspecieId)e; if (e > 1) sb.Append(',');
-            sb.Append("{\"nome\":").Append(S(TabelaEspecies.Obter(id).Nome)).Append(",\"chave\":").Append(S(id.ToString().ToLowerInvariant())).Append(",\"mortes\":").Append(Bestiario.Mortes(_p, id) + (e < _sim.Resultado.MortesPorEspecie.Length ? _sim.Resultado.MortesPorEspecie[e] : 0))
+            sb.Append("{\"nome\":").Append(S(TabelaEspecies.Obter(id).Nome)).Append(",\"chave\":").Append(S(id.ToString().ToLowerInvariant())).Append(",\"onde\":").Append(S(OndeVive(id))).Append(",\"mortes\":").Append(Bestiario.Mortes(_p, id) + (e < _sim.Resultado.MortesPorEspecie.Length ? _sim.Resultado.MortesPorEspecie[e] : 0))
               .Append(",\"dominio\":").Append(Bestiario.Dominio(_p, id, _cfg)).Append(",\"max\":").Append(_cfg.MarcosDoBestiario.Length)
               .Append(",\"prox\":").Append(Bestiario.ProximoMarco(_p, id, _cfg)).Append(",\"bonus\":").Append((int)Math.Round(100 * _cfg.BonusPorDominio * Bestiario.Dominio(_p, id, _cfg)))
               .Append(",\"porNivel\":").Append((int)Math.Round(100 * _cfg.BonusPorDominio)).Append(",\"conhecida\":").Append(B(_p.EspeciesConhecidas.Contains(id)));
@@ -374,6 +374,16 @@ public static partial class Jogo
     static string B(bool b) { return b ? "true" : "false"; }
 
     [JSExport] public static bool Melhorar(int construcao) { return Necropole.Melhorar(_p, (Construcao)construcao, _cfg); }
+    /// <summary>Texto curto de onde a espécie aparece. AndarMinimo conta dentro do ato (1–10).</summary>
+    static string OndeVive(EspecieId id)
+    {
+        var d = TabelaEspecies.Obter(id); if (d == null) return "";
+        if (d.Chefe) return "chefe de ato";
+        if (d.PesoOnda <= 0f || d.AndarMinimo > 10) return "só chamada por outros monstros";
+        string andares = d.AndarMinimo <= 1 ? "em todos os andares" : "nos andares " + d.AndarMinimo + "–10 de cada ato";
+        return d.AtoMinimo > 1 ? andares + ", do Ato " + d.AtoMinimo + " em diante" : andares;
+    }
+
     [JSExport] public static bool Erguer(int indice) { return indice >= 0 && indice < _p.Filacterio.Count && Progressao.ErguerMinion(_p, indice, _cfg) != null; }
     [JSExport]
     public static void AlternarMinion(int i)

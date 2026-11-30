@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Necro.Web.dll",
   "resources": {
-    "hash": "sha256-SOI92sxevYXfcPSOtSrr8K1npjL8iq7UJ/21e/Dd2qY=",
+    "hash": "sha256-LM3X8zXA5vn2gnU2pd6BfhVkJfuqDLFvgiGqspX+UVM=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-jM5CDYGrtS2pA0oytUArKrGJ9S6Ovlw0f8d56LMfReg="
     },
@@ -13,7 +13,7 @@
     },
     "assembly": {
       "Necro.Nucleo.wasm": "sha256-0/sZIdJPsfzrxu3uL1HmCSduRe0rdJegXv7VMlzWl7s=",
-      "Necro.Web.wasm": "sha256-SBzg4bMFzMyTeBFNiVFdFMu6uLMrgnVoAbRcjaJ+3Q8=",
+      "Necro.Web.wasm": "sha256-Fi9/K8S9GFNDNZI9l8Zmq0MvnoZSGuOYvVTluMwxYkM=",
       "netstandard.wasm": "sha256-z401rx53YQDwUYBvIlnmjy8WJva6ly9wsOGB2ZGsmZQ=",
       "System.Collections.Concurrent.wasm": "sha256-vOrGmlkTElU7l6FlERYOgusSeB6teFyNv+CWwfMGEeQ=",
       "System.Collections.wasm": "sha256-iYwguHzIBS6ywV00ALR/sU2xBeALL65WFwdeaJ0RcGU=",
