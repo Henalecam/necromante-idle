@@ -1,5 +1,5 @@
 // Desenho e interface da versão de navegador. As regras do jogo rodam no núcleo C# (WebAssembly): aqui só se desenha.
-const ESPECIES = ['esqueleto', 'zumbi', 'diabrete', 'necromante', 'necromante_foice', 'arqueiroossudo', 'acolitocaido', 'abadessacosturada', 'caodecripta', 'esqueleto_elite', 'carnical', 'diabodeguerra', 'aparicao', 'colossodeossos', 'resprofana', 'carcereirodealmas', 'sineiro'];
+const ESPECIES = ['esqueleto', 'zumbi', 'diabrete', 'necromante', 'necromante_foice', 'arqueiroossudo', 'acolitocaido', 'abadessacosturada', 'caodecripta', 'esqueleto_elite', 'carnical', 'diabodeguerra', 'aparicao', 'colossodeossos', 'resprofana', 'carcereirodealmas', 'sineiro', 'lacador'];
 const ACAO = { Parado: 'parado', Andando: 'andar', Atacando: 'atacar', Conjurando: 'conjurar', Morrendo: 'morrer' };
 const TPS = 10, CHAVE = 'necromante-idle-save-v1';
 const $ = (id) => document.getElementById(id);
@@ -36,7 +36,7 @@ async function carregarArte() {
 }
 
 // espécies ainda sem modelo próprio: usam um sprite existente, com outra escala e cor, até o render delas ficar pronto
-const PROVISORIO = { lacador: ['zumbi', 1.05, '150,60,50', 0.4], carpideira: ['abadessacosturada', 1.0, '150,170,210', 0.5], lacaioigneo: ['diabrete', 1.25, '255,140,30', 0.55], arautodecinzas: ['acolitocaido', 1.08, '255,110,35', 0.5], diablo: ['diabrete', 1.4, '150,14,10', 0.42], lazarus: ['acolitocaido', 1.35, '120,20,20', 0.5], cavaleironegro: ['esqueleto_elite', 1.07, '14,14,26', 0.6], magistrado: ['acolitocaido', 1.1, '150,60,220', 0.45], sucubo: ['acolitocaido', 1.05, '215,40,95', 0.45], carnical: ['zumbi', 0.92, '110,150,175', 0.38], diabodeguerra: ['diabrete', 1.9, '50,8,8', 0.32], aparicao: ['acolitocaido', 1.0, '110,190,255', 0.5], colossodeossos: ['esqueleto', 1.75, '80,70,50', 0.28], resprofana: ['caodecripta', 1.55, '235,225,215', 0.5], carcereirodealmas: ['aparicao', 2.1, '46,12,78', 0.8] };
+const PROVISORIO = { carpideira: ['abadessacosturada', 1.0, '150,170,210', 0.5], lacaioigneo: ['diabrete', 1.25, '255,140,30', 0.55], arautodecinzas: ['acolitocaido', 1.08, '255,110,35', 0.5], diablo: ['diabrete', 1.4, '150,14,10', 0.42], lazarus: ['acolitocaido', 1.35, '120,20,20', 0.5], cavaleironegro: ['esqueleto_elite', 1.07, '14,14,26', 0.6], magistrado: ['acolitocaido', 1.1, '150,60,220', 0.45], sucubo: ['acolitocaido', 1.05, '215,40,95', 0.45], carnical: ['zumbi', 0.92, '110,150,175', 0.38], diabodeguerra: ['diabrete', 1.9, '50,8,8', 0.32], aparicao: ['acolitocaido', 1.0, '110,190,255', 0.5], colossodeossos: ['esqueleto', 1.75, '80,70,50', 0.28], resprofana: ['caodecripta', 1.55, '235,225,215', 0.5], carcereirodealmas: ['aparicao', 2.1, '46,12,78', 0.8] };
 // escala como no Diablo 1: o maior monstro tem no máximo ~1,25-1,4× a altura de um esqueleto comum (sprites próprios desenhados grandes demais)
 const ESCALA_D1 = { colossodeossos: 0.73, diabodeguerra: 0.8, abadessacosturada: 0.92, carcereirodealmas: 0.97 };
 const VETOR_D1 = { Diablo: 0.6, Lazarus: 0.62 };
@@ -2530,7 +2530,7 @@ window.__arma = () => armaFx.length > 0 && performance.now() - armaFx[armaFx.len
 window.__pedra = () => { const p = [...estado.values()].find((e) => e.viva && e.pedra > tempoSim && (e.luzA === undefined || e.luzA > 0.9)); if (p) window.__c = [p.especie, p.elite, p.campeao, nomesUnicos.get(p.id) || '']; return !!p; };
 window.__luz = () => JSON.stringify([...estado.values()].filter((e) => e.viva && e.inimigo).map((e) => [e.especie, e.luzA === undefined ? -1 : +e.luzA.toFixed(2), necro ? +Math.hypot(e.rx - necro.rx, e.ry - necro.ry).toFixed(1) : -1]));
 window.__fila = () => {   // testes: fila de tamanhos (escala D1) ao lado de um esqueleto comum, numa tela por cima
-  const fila = [['Esqueleto', null], ['Sineiro'], ['Zumbi', null], ['Zumbi', [null, 1.25, '170,20,24', 0.36], 'Açougueiro'], ['Esqueleto', [null, 1.3, '230,200,90', 0.22], 'Rei Esq.'], ['CavaleiroNegro'], ['Magistrado'], ['ColossoDeOssos'], ['DiaboDeGuerra'], ['AbadessaCosturada'], ['CarcereiroDeAlmas'], ['Lazarus'], ['Diablo']];
+  const fila = [['Esqueleto', null], ['Sineiro'], ['Lacador'], ['Zumbi', null], ['Zumbi', [null, 1.25, '170,20,24', 0.36], 'Açougueiro'], ['Esqueleto', [null, 1.3, '230,200,90', 0.22], 'Rei Esq.'], ['CavaleiroNegro'], ['Magistrado'], ['ColossoDeOssos'], ['DiaboDeGuerra'], ['AbadessaCosturada'], ['CarcereiroDeAlmas'], ['Lazarus'], ['Diablo']];
   const L = 1500, A = 300; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#1a1614'; ctx.fillRect(0, 0, L, A);
   ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.setLineDash([6, 6]); for (const f of [1, 1.25, 1.4]) { ctx.beginPath(); ctx.moveTo(0, 240 - 92 * f); ctx.lineTo(L, 240 - 92 * f); ctx.stroke(); } ctx.setLineDash([]);
   fila.forEach(([esp, provX, rot], k) => {

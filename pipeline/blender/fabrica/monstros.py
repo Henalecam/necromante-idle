@@ -524,8 +524,13 @@ def arqueiro_ossudo():
 # ZUMBI
 # ---------------------------------------------------------------------------
 
+def lacador():
+    return zumbi("lacador")
+
+
 def zumbi(variante="zumbi"):
     carnical = variante == "carnical"   # magro, cinza-azulado, olhos brancos: rápido e faminto
+    lacador = variante == "lacador"     # Laçador de Tripas: carniceiro morto de avental, rolo de vísceras no ombro e laço na mão
     B.cena_limpa()
     J = juntas(ombros=1.1)
     rig = rig_humanoide("Zumbi", J)
@@ -611,9 +616,26 @@ def zumbi(variante="zumbi"):
     for i in range(6):
         z = q.z + 0.10 + i * 0.085
         M.esfera("NoEspinha", (0, 0.135 + 0.02 * math.sin(i), z), (0.028, 0.03, 0.03), carne, "coluna" if z < pe.z else "peito", segs=8, aneis=6)
+    if lacador:
+        couro = B.mat_pano("AventalCouro", (0.13, 0.08, 0.04), (0.20, 0.02, 0.02))   # couro curtido com manchas de sangue
+        M.membrana("Avental", [(-0.18, -0.15, pc.z - 0.02), (0.18, -0.15, pc.z - 0.02), (0.22, -0.18, q.z - 0.10), (0.12, -0.17, q.z - 0.34),
+                               (0.0, -0.18, q.z - 0.30), (-0.12, -0.17, q.z - 0.36), (-0.22, -0.18, q.z - 0.10)], couro, "peito", amplitude=0.012, semente=51)
+        M.tubo("AventalTira", [(-0.18, -0.15, pc.z - 0.02), (-0.12, 0.0, pc.z + 0.10), (0.0, 0.06, pc.z + 0.12), (0.12, 0.0, pc.z + 0.10), (0.18, -0.15, pc.z - 0.02)],
+               [(0.008, 0.02)] * 5, couro, "peito", subdiv=1)
+        om = J["ombro.L"]   # rolo de corda de vísceras enrolado no ombro esquerdo
+        for k in range(3):
+            r = 0.13 - k * 0.012
+            M.tubo("RoloTripa", [(om.x + 0.02 + r * math.cos(a) * 0.45, om.y + r * math.sin(a), om.z - 0.12 + r * math.cos(a)) for a in
+                                 [math.radians(x) for x in range(0, 361, 30)]], [0.022] * 13, carne_viva, "peito", subdiv=1, amplitude=0.004, escala_ruido=12, semente=52 + k)
+        h = J["mao.R"]   # laço pendendo da mão direita
+        M.tubo("CordaLaco", [h, h + Vector((0, -0.04, -0.18)), h + Vector((0, -0.02, -0.34))], [0.018, 0.018, 0.018], carne_viva, "mao.R", subdiv=1)
+        lc = h + Vector((0, -0.02, -0.46))
+        M.tubo("Laco", [(lc.x + 0.12 * math.cos(a), lc.y + 0.05 * math.sin(a), lc.z + 0.12 * math.sin(a)) for a in
+                        [math.radians(x) for x in range(0, 361, 30)]], [0.016] * 13, carne_viva, "mao.R", subdiv=1, amplitude=0.004, semente=55)
     ferro_z = B.mat_metal("FerroZumbi", qtd=0.55)
-    M.tubo("MachadoCabo", [(0.16, 0.04, pc.z + 0.02), (0.30, 0.10, pc.z + 0.30)], [0.014, 0.014], B.mat_pano("Madeira", (0.14, 0.08, 0.04), (0.03, 0.02, 0.01)), "peito", subdiv=1)
-    M.tubo("MachadoLamina", [(0.13, 0.02, pc.z - 0.03), (0.17, 0.045, pc.z + 0.05), (0.22, 0.07, pc.z + 0.10)], [(0.004, 0.02), (0.008, 0.07), (0.006, 0.05)], ferro_z, "peito", subdiv=1)
+    if not lacador:
+      M.tubo("MachadoCabo", [(0.16, 0.04, pc.z + 0.02), (0.30, 0.10, pc.z + 0.30)], [0.014, 0.014], B.mat_pano("Madeira", (0.14, 0.08, 0.04), (0.03, 0.02, 0.01)), "peito", subdiv=1)
+      M.tubo("MachadoLamina", [(0.13, 0.02, pc.z - 0.03), (0.17, 0.045, pc.z + 0.05), (0.22, 0.07, pc.z + 0.10)], [(0.004, 0.02), (0.008, 0.07), (0.006, 0.05)], ferro_z, "peito", subdiv=1)
     # estaca cravada nas costas
     M.tubo("Estaca", [(-0.06, 0.10, pe.z + 0.05), (-0.10, 0.36, pe.z + 0.22)], [0.018, 0.016], B.mat_pano("Madeira", (0.14, 0.08, 0.04), (0.03, 0.02, 0.01)), "peito", subdiv=1)
     M.esfera("SangueEstaca", (-0.06, 0.12, pe.z + 0.04), (0.05, 0.03, 0.07), sangue, "peito", segs=8, aneis=6)
@@ -1181,7 +1203,7 @@ def cao_de_cripta(variante="cao"):
     return rig, "Parado", acoes, {"altura_px": 68 if res else 54}
 
 
-MONSTROS = {"esqueleto": esqueleto, "sineiro": sineiro, "zumbi": zumbi, "diabrete": diabrete, "necromante": necromante,
+MONSTROS = {"esqueleto": esqueleto, "sineiro": sineiro, "lacador": lacador, "zumbi": zumbi, "diabrete": diabrete, "necromante": necromante,
             "arqueiroossudo": arqueiro_ossudo, "acolitocaido": acolito_caido,
             "abadessacosturada": abadessa, "caodecripta": cao_de_cripta, "esqueleto_elite": esqueleto_elite,
             "necromante_foice": lambda: necromante("foice"),
