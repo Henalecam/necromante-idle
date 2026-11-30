@@ -746,6 +746,38 @@ namespace Necro.Nucleo
             return n;
         }
 
+        /// <summary>Laçador de Tripas: puxa o alvo mais distante da facção dada (entre o mínimo e o alcance) para junto de si; prefere atiradores. Nunca o necromante nem chefes.</summary>
+        private bool Laco(Entidade l, Faccao alvos, int codigo)
+        {
+            Entidade melhor = null; float nota = -1f, max2 = Cfg.LacadorAlcance * Cfg.LacadorAlcance, min2 = Cfg.LacadorMinimo * Cfg.LacadorMinimo;
+            for (int i = 0; i < Entidades.Count; i++)
+            {
+                var a = Entidades[i];
+                if (!a.Viva || a.Faccao != alvos || a == Necromante || a.Chefe || a.Oculto) continue;
+                float d2 = Vec2.Dist2(a.Pos, l.Pos); if (d2 > max2 || d2 < min2) continue;
+                float n = d2 + (a.Alcance >= 3f ? 1000f : 0f);
+                if (n > nota) { nota = n; melhor = a; }
+            }
+            if (melhor == null) return false;
+            Vec2 de = melhor.Pos, dir = (melhor.Pos - l.Pos).Normalizado; if (dir.X == 0f && dir.Y == 0f) dir = new Vec2(1f, 0f);
+            melhor.Pos = Limitar(l.Pos + dir * Cfg.LacadorPara); melhor.PreparandoGolpe = 0f; melhor.TempoAcao = Math.Max(melhor.TempoAcao, 0.3f);
+            if (alvos == Faccao.Inimigo) Resultado.Lacos++;
+            Emitir(new EventoSim { Tipo = TipoEvento.EfeitoAplicado, Extra = codigo, Alvo = melhor.Id, Origem = l.Id, Pos = de, Dir = melhor.Pos - de });
+            return true;
+        }
+
+        /// <summary>Laçador erguido: a cada tantos segundos, puxa um inimigo de longe (de preferência um atirador) para o grupo.</summary>
+        private void Lacos()
+        {
+            for (int i = 0; i < Entidades.Count; i++)
+            {
+                var l = Entidades[i];
+                if (!l.Viva || l.Faccao != Faccao.Minion || l.Especie != EspecieId.Lacador) continue;
+                l.TempoHabilidade -= DT * 5f; if (l.TempoHabilidade > 0f) continue;
+                l.TempoHabilidade = Laco(l, Faccao.Inimigo, 66) ? Cfg.LacadorIntervalo : 1f;
+            }
+        }
+
         /// <summary>Sineiro Oco erguido: a cada tantos segundos, a badalada atordoa os inimigos em volta.</summary>
         private void Badaladas()
         {
@@ -1315,7 +1347,7 @@ namespace Necro.Nucleo
             if (SacrificioTempo > 0f) SacrificioTempo -= DT;
 
             if (Muralhas.Count > 0) AtualizarMuralhas();
-            if (Cfg.HabilidadesDeEspecie && TickAtual % 5 == 0) { SermoesDeOssos(); Lamentos(); Badaladas(); }
+            if (Cfg.HabilidadesDeEspecie && TickAtual % 5 == 0) { SermoesDeOssos(); Lamentos(); Badaladas(); Lacos(); }
             for (int i = 0; i < Entidades.Count; i++) { var vo = Entidades[i]; if (vo.Unico && vo.Viva && (object)vo.NomeProprio == (object)NomeVorasta && vo.Vida < vo.VidaMax) vo.Vida = Math.Min(vo.VidaMax, vo.Vida + vo.VidaMax * Cfg.VorastaRegen * DT); }   // Vorasta: a carne volta (2% da vida por segundo)
 
             // Poças de sangue: curam o chefe dono enquanto ele estiver dentro do raio.

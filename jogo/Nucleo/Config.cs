@@ -339,6 +339,7 @@ namespace Necro.Nucleo
         public float LacaioExplosaoMult = 0.5f, LacaioExplosaoRaio = 2.6f;   // Lacaio Ígneo: explosão de fogo ao morrer (× o dano dele)
         public float CarpideiraIntervalo = 8f, CarpideiraRaio = 5f, CarpideiraCura = 0.10f; public int CarpideiraAlvos = 3;   // Carpideira: o lamento cura os aliados feridos em volta
         public float BadaloDano = 0.30f;   // Único Badalo do Campanário Partido: atordoados sofrem mais dos minions
+        public float LacadorIntervalo = 9f, LacadorAlcance = 7f, LacadorMinimo = 3f, LacadorPara = 1.2f;   // Laçador de Tripas: puxa um alvo de longe para junto de si (prefere atiradores)
         public float SineiroIntervalo = 10f, SineiroRaio = 3f, SineiroAtordoa = 0.8f; public int SineiroAlvos = 3;   // Sineiro Oco: a badalada atordoa quem está em volta (inimigo: os seus minions; erguido: os inimigos que não são chefe)
         public float LamentoIntervalo = 8f, LamentoCura = 0.06f; public int LamentoAlvos = 3;   // Carpideira erguida: cura os minions mais feridos
         public float ArautoIntervalo = 7f, ArautoRaio = 5f, ArautoEscudo = 0.25f; public int ArautoAlvos = 3;   // Arauto de Cinzas: escudo de ossos nos aliados próximos

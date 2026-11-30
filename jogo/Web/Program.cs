@@ -500,9 +500,9 @@ public static partial class Jogo
             case "conhecer":   // teste: todas as espécies não-chefe aparecem no Bestiário
                 for (int e = 1; e < TabelaEspecies.Total; e++) { var d = TabelaEspecies.Obter((EspecieId)e); if (d != null && !d.Chefe && d.AndarMinimo < 99 && !_p.EspeciesConhecidas.Contains((EspecieId)e)) _p.EspeciesConhecidas.Add((EspecieId)e); }
                 break;
-            case "exercito":   // teste: troca o exército por 2 Colossos e 3 Arqueiros Ossudos no nível v (para testar chefes no navegador)
+            case "exercito":   // teste: troca o exército por 2 Colossos, 3 Arqueiros Ossudos e 1 Laçador no nível v (para testar chefes no navegador)
                 _p.Minions.Clear(); _p.ComandoMaximo = Math.Max(_p.ComandoMaximo, 12);
-                foreach (var es in new[] { EspecieId.ColossoDeOssos, EspecieId.ColossoDeOssos, EspecieId.ArqueiroOssudo, EspecieId.ArqueiroOssudo, EspecieId.ArqueiroOssudo })
+                foreach (var es in new[] { EspecieId.ColossoDeOssos, EspecieId.ColossoDeOssos, EspecieId.ArqueiroOssudo, EspecieId.ArqueiroOssudo, EspecieId.ArqueiroOssudo, EspecieId.Lacador })
                     _p.Minions.Add(new MinionSalvo { Alma = new Alma { Especie = es, Qualidade = Qualidade.Vigorosa }, Ativo = true, Nivel = (int)Math.Max(1, Math.Min(60, v)) });
                 break;
             case "sineiro":   // teste: uma alma Vigorosa de Sineiro Oco no começo do Filactério

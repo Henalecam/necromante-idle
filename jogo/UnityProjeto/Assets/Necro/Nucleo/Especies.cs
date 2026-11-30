@@ -54,7 +54,7 @@ namespace Necro.Nucleo
 
         private static DadosEspecie[] CriarPadrao()
         {
-            var t = new DadosEspecie[23];
+            var t = new DadosEspecie[24];
             t[(int)EspecieId.Necromante] = new DadosEspecie
             {
                 Id = EspecieId.Necromante, Nome = "Necromante", Familia = Familia.Espirito, Porte = Porte.Medio, Papel = Papel.Conjurador,
@@ -183,6 +183,13 @@ namespace Necro.Nucleo
                 Id = EspecieId.Carpideira, Nome = "Carpideira", Familia = Familia.MortoVivo, Porte = Porte.Medio, Papel = Papel.Suporte,
                 Vida = 60f, Dano = 6f, VelAtaque = 0.7f, Armadura = 5f, Alcance = 1.0f, VelMovimento = 1.8f, TipoDano = TipoDano.Sombra,
                 Resistencias = Res(0f, -0.2f, 0.2f, 0f, 0.3f, 0.3f), AndarMinimo = 5, PesoOnda = 1.5f, CustoOnda = 2f
+            };
+            // Laçador de Tripas (original): carniceiro morto que ainda joga o laço de vísceras; arrasta quem está longe para o meio da briga.
+            t[(int)EspecieId.Lacador] = new DadosEspecie
+            {
+                Id = EspecieId.Lacador, Nome = "Laçador de Tripas", Familia = Familia.MortoVivo, Porte = Porte.Medio, Papel = Papel.Lutador,
+                Vida = 95f, Dano = 13f, VelAtaque = 0.9f, Armadura = 12f, Alcance = 1.1f, VelMovimento = 2.0f, TipoDano = TipoDano.Fisico,
+                Resistencias = Res(0f, 0f, 0.1f, 0f, 0.3f, 0f), AndarMinimo = 4, AtoMinimo = 2, PesoOnda = 1.3f, CustoOnda = 2.5f   // andar 4 de cada ato, do Ato 2 em diante (andar 14+)
             };
             // Sineiro Oco (original): morto que ainda carrega o sino da torre da abadia; a badalada atordoa quem está perto. Mate-o antes que o grupo pare.
             t[(int)EspecieId.Sineiro] = new DadosEspecie

@@ -2238,6 +2238,24 @@ namespace Necro.Testes
                 Afirmar(com > sem * 1.25f && com < sem * 1.35f, "atordoado: " + sem.ToString("0.0") + " -> " + com.ToString("0.0"));
             });
 
+            Teste("Laçador de Tripas: puxa de longe um minion (prefere atirador) para junto dele; erguido, puxa inimigos; nunca o necromante", () =>
+            {
+                var d = TabelaEspecies.Obter(EspecieId.Lacador); Afirmar(d != null && !d.Chefe && d.AndarMinimo == 4 && d.AtoMinimo == 2, "dados da espécie (andar 14 em diante)");
+                var c = new ConfigJogo { ObjetosPorSala = 0, MissoesDeCenario = false };
+                var s = new Simulacao(c, ProgressoCom(EspecieId.ArqueiroOssudo, EspecieId.Zumbi), 3, ModoExpedicao.Avancar, 14);
+                var arq = s.Entidades.Find(e => e.Faccao == Faccao.Minion && e.Especie == EspecieId.ArqueiroOssudo);
+                var l = s.CriarInimigo(EspecieId.Lacador, arq.Pos + new Vec2(5f, 0f));
+                bool v65 = false, necro = false; for (int k = 0; k < 100 && !v65; k++) { s.Tick(); foreach (var ev in s.Eventos) if (ev.Tipo == TipoEvento.EfeitoAplicado && ev.Extra == 65) { v65 = true; if (ev.Alvo == s.Necromante.Id) necro = true; } }
+                Afirmar(v65 && !necro, "o Laçador inimigo puxou um minion, não o necromante");
+                var s2 = new Simulacao(c, ProgressoCom(EspecieId.Lacador, EspecieId.Esqueleto), 3, ModoExpedicao.Avancar, 2);
+                var li = s2.Entidades.Find(e => e.Faccao == Faccao.Minion && e.Especie == EspecieId.Lacador);
+                var z = s2.CriarInimigo(EspecieId.ArqueiroOssudo, li.Pos + new Vec2(5f, 0f));
+                bool v66 = false; Entidade puxado = null; for (int k = 0; k < 100 && !v66; k++) { s2.Tick(); foreach (var ev in s2.Eventos) if (ev.Tipo == TipoEvento.EfeitoAplicado && ev.Extra == 66) { v66 = true; puxado = s2.Entidades.Find(e => e.Id == ev.Alvo); } }
+                int vistos = 0; for (ulong sm = 1; sm <= 6; sm++) { var p3 = ProgressoCom(EspecieId.ColossoDeOssos, EspecieId.ColossoDeOssos, EspecieId.ArqueiroOssudo); p3.NivelNecromante = 60; foreach (var m in p3.Minions) m.Nivel = 30; var s3 = new Simulacao(c, p3, sm, ModoExpedicao.Avancar, 16) { LimiteDeAndares = 1 }; for (int k = 0; k < 20000 && !s3.Encerrada; k++) { s3.Tick(); foreach (var ev in s3.Eventos) if (ev.Tipo == TipoEvento.EntidadeSurgiu && ev.Especie == EspecieId.Lacador) vistos++; } }
+                Console.WriteLine("        (Laçadores no andar 16, 6 sementes: " + vistos + ")");
+                Afirmar(v66 && s2.Resultado.Lacos > 0 && puxado != null && puxado.Faccao == Faccao.Inimigo && Vec2.Dist2(puxado.Pos, li.Pos) < 4f, "o Laçador erguido puxou um inimigo para perto");
+            });
+
             Teste("Santuário Rachado: entra no sorteio com o código 14 (sem colidir com as portas 11–13)", () =>
             {
                 bool viu14 = false, viuPorta = false;

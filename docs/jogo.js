@@ -36,7 +36,7 @@ async function carregarArte() {
 }
 
 // espécies ainda sem modelo próprio: usam um sprite existente, com outra escala e cor, até o render delas ficar pronto
-const PROVISORIO = { sineiro: ['esqueleto', 1.05, '205,160,80', 0.45], carpideira: ['abadessacosturada', 1.0, '150,170,210', 0.5], lacaioigneo: ['diabrete', 1.25, '255,140,30', 0.55], arautodecinzas: ['acolitocaido', 1.08, '255,110,35', 0.5], diablo: ['diabrete', 1.4, '150,14,10', 0.42], lazarus: ['acolitocaido', 1.35, '120,20,20', 0.5], cavaleironegro: ['esqueleto_elite', 1.07, '14,14,26', 0.6], magistrado: ['acolitocaido', 1.1, '150,60,220', 0.45], sucubo: ['acolitocaido', 1.05, '215,40,95', 0.45], carnical: ['zumbi', 0.92, '110,150,175', 0.38], diabodeguerra: ['diabrete', 1.9, '50,8,8', 0.32], aparicao: ['acolitocaido', 1.0, '110,190,255', 0.5], colossodeossos: ['esqueleto', 1.75, '80,70,50', 0.28], resprofana: ['caodecripta', 1.55, '235,225,215', 0.5], carcereirodealmas: ['aparicao', 2.1, '46,12,78', 0.8] };
+const PROVISORIO = { lacador: ['zumbi', 1.05, '150,60,50', 0.4], sineiro: ['esqueleto', 1.05, '205,160,80', 0.45], carpideira: ['abadessacosturada', 1.0, '150,170,210', 0.5], lacaioigneo: ['diabrete', 1.25, '255,140,30', 0.55], arautodecinzas: ['acolitocaido', 1.08, '255,110,35', 0.5], diablo: ['diabrete', 1.4, '150,14,10', 0.42], lazarus: ['acolitocaido', 1.35, '120,20,20', 0.5], cavaleironegro: ['esqueleto_elite', 1.07, '14,14,26', 0.6], magistrado: ['acolitocaido', 1.1, '150,60,220', 0.45], sucubo: ['acolitocaido', 1.05, '215,40,95', 0.45], carnical: ['zumbi', 0.92, '110,150,175', 0.38], diabodeguerra: ['diabrete', 1.9, '50,8,8', 0.32], aparicao: ['acolitocaido', 1.0, '110,190,255', 0.5], colossodeossos: ['esqueleto', 1.75, '80,70,50', 0.28], resprofana: ['caodecripta', 1.55, '235,225,215', 0.5], carcereirodealmas: ['aparicao', 2.1, '46,12,78', 0.8] };
 // escala como no Diablo 1: o maior monstro tem no máximo ~1,25-1,4× a altura de um esqueleto comum (sprites próprios desenhados grandes demais)
 const ESCALA_D1 = { colossodeossos: 0.73, diabodeguerra: 0.8, abadessacosturada: 0.92, carcereirodealmas: 0.97 };
 const VETOR_D1 = { Diablo: 0.6, Lazarus: 0.62 };
@@ -396,7 +396,7 @@ function ler(texto) {
 
 // ---- estatísticas de combate: tudo sai dos eventos da simulação ----
 const NOME_ESPECIE = { Necromante: 'Necromante', Esqueleto: 'Esqueleto', ArqueiroOssudo: 'Arqueiro Ossudo', Zumbi: 'Zumbi', CaoDeCripta: 'Cão de Cripta', Diabrete: 'Diabrete', AcolitoCaido: 'Acólito Caído',
-  AbadessaCosturada: 'Abadessa Costurada', Carpideira: 'Carpideira', Sineiro: 'Sineiro Oco', Carnical: 'Carniçal', DiaboDeGuerra: 'Diabo de Guerra', Aparicao: 'Aparição', ColossoDeOssos: 'Colosso de Ossos', ResProfana: 'Rês Profana', CarcereiroDeAlmas: 'Carcereiro de Almas', Sucubo: 'Súcubo', CavaleiroNegro: 'Cavaleiro Negro', Magistrado: 'Magistrado', Lazarus: 'Arcebispo Lázarus', Diablo: 'Diablo', ArautoDeCinzas: 'Arauto de Cinzas', LacaioIgneo: 'Lacaio Ígneo' };
+  AbadessaCosturada: 'Abadessa Costurada', Carpideira: 'Carpideira', Sineiro: 'Sineiro Oco', Lacador: 'Laçador de Tripas', Carnical: 'Carniçal', DiaboDeGuerra: 'Diabo de Guerra', Aparicao: 'Aparição', ColossoDeOssos: 'Colosso de Ossos', ResProfana: 'Rês Profana', CarcereiroDeAlmas: 'Carcereiro de Almas', Sucubo: 'Súcubo', CavaleiroNegro: 'Cavaleiro Negro', Magistrado: 'Magistrado', Lazarus: 'Arcebispo Lázarus', Diablo: 'Diablo', ArautoDeCinzas: 'Arauto de Cinzas', LacaioIgneo: 'Lacaio Ígneo' };
 const novaEstat = () => ({ aliados: new Map(), inimigos: new Map(), inicio: tempoSim, fim: 0, dano: 0, sofrido: 0, cura: 0, abates: 0, maiorGolpe: 0, criticos: 0, golpes: 0 });
 let estat = null, estatAnterior = null;
 function linhaAliado(s) {
@@ -540,6 +540,14 @@ function evento(v) {
     const g = estado.get(+v[3]); if (g) numeros.push({ x: g.x, y: g.y, txt: '+vida', cor: '#9fe0a0', t: 0.9, amigo: true });
     if (!evento.lamentoT || tempoSim - evento.lamentoT > 1) { evento.lamentoT = tempoSim; som('bencao'); }
     if (!evento.avisouLamento) { evento.avisouLamento = true; aviso('Lamento de Ossos · os minions em volta se curam'); anotar('O necromante entoou o <b>Lamento de Ossos</b>: os minions feridos em volta dele se curaram.'); }
+    return;
+  }
+  if (tipo === 'EfeitoAplicado' && (v[14] === '65' || v[14] === '66')) {   // Laçador de Tripas: puxou alguém de longe (65 um minion seu, 64 um inimigo, pelo Laçador erguido)
+    const ox3 = +v[10], oy3 = +v[11], g = estado.get(+v[3]), l = estado.get(+v[2]);
+    if (g) { g.rx = ox3 + +v[12]; g.ry = oy3 + +v[13]; g.x = g.rx; g.y = g.ry; }
+    if (l) lacoFx.push({ a: [l.x + so[0], l.y + so[1]], b: [ox3 + so[0], oy3 + so[1]], t: performance.now() }); if (lacoFx.length > 8) lacoFx.shift();
+    if (g) numeros.push({ x: g.x, y: g.y, txt: 'puxado', cor: '#c86a5a', t: 0.8, amigo: v[14] === '66' }); if (v[14] === '66') window.__lacos = (window.__lacos || 0) + 1;   // contador para os testes de tela
+    if (v[14] === '65' && !evento.avisouLacador && !silencio) { evento.avisouLacador = true; aviso('Laçador de Tripas · puxa os seus atiradores para a briga'); anotar('Um <b>Laçador de Tripas</b> apareceu: o laço dele arrasta minions de longe (arqueiros, magos) para o meio dos inimigos. Mate-o primeiro.'); }
     return;
   }
   if (tipo === 'EfeitoAplicado' && (v[14] === '63' || v[14] === '64')) {   // Sineiro Oco: a badalada atordoa (63 os seus minions, 64 inimigos, pelo Sineiro erguido)
@@ -845,7 +853,7 @@ let santuariosVistos = 0;
 let quebraveis = [];   // objetos quebráveis do andar: [sala, tipo, x, y, quebrado]
 const nomesUnicos = new Map();   // id da entidade -> nome próprio do monstro único
 let manaAbs = [0, 0], cintoMax = 3;
-let vistosDeEspecie = null, cintoHud = null, portalFx = null, muralhasFx = [], raiosFx = [], teleFx = [], apocFx = [], armaFx = [], espFx = [];
+let vistosDeEspecie = null, cintoHud = null, portalFx = null, muralhasFx = [], raiosFx = [], teleFx = [], lacoFx = [], apocFx = [], armaFx = [], espFx = [];
 const ocultos = new Set();
 let bencaos = null, bencaosMostradas = '', aEspera = [];   // aEspera: inimigos já postos nas salas do andar, ainda adormecidos
 let masm = { fase: '', sala: 0, amb: 0, bencao: 0, secreto: false, ox: 0, oy: 0, tipos: [] }, salasChave = '', transicao = 0, objeto = null, perigos = [], diario = [], dicaSala = true;   // as lições de toque (LICOES) já ensinam isto
@@ -1488,6 +1496,12 @@ function desenhar(dt) {
       const gT = ctx.createRadialGradient(tx, ty - 24 * reforco, 0, tx, ty - 24 * reforco, 40 * reforco); gT.addColorStop(0, `rgba(210,150,255,${0.55 * (1 - fT)})`); gT.addColorStop(1, 'rgba(120,40,220,0)'); ctx.fillStyle = gT; ctx.beginPath(); ctx.arc(tx, ty - 24 * reforco, 40 * reforco, 0, 7); ctx.fill(); }
     ctx.restore(); ctx.lineWidth = 1;
   }
+  if (lacoFx.length) {      // laço de tripas: uma corda vermelho-escura do Laçador até onde o alvo estava, que se recolhe
+    const agoraL = performance.now(); lacoFx = lacoFx.filter((t) => agoraL - t.t < 450);
+    ctx.save(); for (const t of lacoFx) { const fL = (agoraL - t.t) / 450, [ax, ay] = W(t.a[0], t.a[1]), [bx, by] = W(t.b[0] + (t.a[0] - t.b[0]) * fL, t.b[1] + (t.a[1] - t.b[1]) * fL);
+      ctx.strokeStyle = `rgba(150,40,40,${1 - fL * 0.6})`; ctx.lineWidth = 3 * reforco; ctx.beginPath(); ctx.moveTo(ax, ay - 20 * reforco); ctx.quadraticCurveTo((ax + bx) / 2, Math.min(ay, by) - 40 * reforco, bx, by - 20 * reforco); ctx.stroke(); }
+    ctx.restore(); ctx.lineWidth = 1;
+  }
   if (raiosFx.length) {     // relâmpago em cadeia: cada salto é um ziguezague branco-azulado que dura um instante
     const agoraR = performance.now(); raiosFx = raiosFx.filter((r) => agoraR - r.t < 520);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -1995,7 +2009,7 @@ const DESC_FEITICO = {
   'Espírito de Ossos': 'arranca um terço da vida atual do inimigo de mais vida ao alcance, ignorando resistências; não mata sozinho',
   'Lamento de Ossos': 'com 2 ou mais minions feridos perto do necromante, cura todos em volta em 18% da vida',
 };
-const HABILIDADE = { sineiro: ['Badalada', 'a cada 10 s atordoa por 0,8 s até 3 inimigos em volta (chefes não)'], carpideira: ['Lamento', 'a cada 8 s cura em 6% da vida os 3 minions mais feridos'], cavaleironegro: ['Couraça', 'sofre 25% menos dano físico'], magistrado: ['Passo Sombrio', 'ferido abaixo de metade da vida, teleporta para trás do necromante (a cada 6 s)'], sucubo: ['Beijo de Sangue', '20% do dano de cada acerto cura o necromante'], esqueleto: ['Aparar', 'ignora o primeiro golpe que levar em cada sala'], zumbi: ['Miasma', 'ao cair, envenena os inimigos em volta'], caodecripta: ['Sede', 'ataca 25% mais rápido por 4 s depois de matar'], arqueiroossudo: ['Olho Morto', '+30% de dano em alvos com a vida ainda cheia'], diabrete: ['Matilha', '+8% de dano por outro Diabrete vivo no exército (até 3)'], acolitocaido: ['Agouro', 'o golpe enfraquece o alvo por 2,5 s (menos dano; não afeta chefes)'], carnical: ['Banquete', 'ao matar, devora o corpo e recupera 15% da vida'], diabodeguerra: ['Fúria de Guerra', '+25% de dano enquanto estiver abaixo de metade da vida'], aparicao: ['Incorpórea', 'um a cada 4 golpes simplesmente a atravessa'], colossodeossos: ['Baluarte', 'enquanto estiver de pé, os outros minions sofrem 10% menos dano'], resprofana: ['Investida', 'o primeiro golpe de cada sala causa dano dobrado'], arautodecinzas: ['Sermão de Ossos', 'a cada 10 s, escudo de ossos (15% da vida) em 2 minions próximos'], lacaioigneo: ['Brasa Final', 'ao cair, explode em fogo só nos inimigos em volta'] };
+const HABILIDADE = { lacador: ['Laço', 'a cada 9 s puxa um inimigo de longe (de preferência um atirador) para junto do grupo'], sineiro: ['Badalada', 'a cada 10 s atordoa por 0,8 s até 3 inimigos em volta (chefes não)'], carpideira: ['Lamento', 'a cada 8 s cura em 6% da vida os 3 minions mais feridos'], cavaleironegro: ['Couraça', 'sofre 25% menos dano físico'], magistrado: ['Passo Sombrio', 'ferido abaixo de metade da vida, teleporta para trás do necromante (a cada 6 s)'], sucubo: ['Beijo de Sangue', '20% do dano de cada acerto cura o necromante'], esqueleto: ['Aparar', 'ignora o primeiro golpe que levar em cada sala'], zumbi: ['Miasma', 'ao cair, envenena os inimigos em volta'], caodecripta: ['Sede', 'ataca 25% mais rápido por 4 s depois de matar'], arqueiroossudo: ['Olho Morto', '+30% de dano em alvos com a vida ainda cheia'], diabrete: ['Matilha', '+8% de dano por outro Diabrete vivo no exército (até 3)'], acolitocaido: ['Agouro', 'o golpe enfraquece o alvo por 2,5 s (menos dano; não afeta chefes)'], carnical: ['Banquete', 'ao matar, devora o corpo e recupera 15% da vida'], diabodeguerra: ['Fúria de Guerra', '+25% de dano enquanto estiver abaixo de metade da vida'], aparicao: ['Incorpórea', 'um a cada 4 golpes simplesmente a atravessa'], colossodeossos: ['Baluarte', 'enquanto estiver de pé, os outros minions sofrem 10% menos dano'], resprofana: ['Investida', 'o primeiro golpe de cada sala causa dano dobrado'], arautodecinzas: ['Sermão de Ossos', 'a cada 10 s, escudo de ossos (15% da vida) em 2 minions próximos'], lacaioigneo: ['Brasa Final', 'ao cair, explode em fogo só nos inimigos em volta'] };
 // carta compacta: dons e traços numa linha só (a descrição de cada traço fica no title e na ficha)
 const donsTracosCurto = (dn, t) => { const ds = (dn || []).map((v, k) => v ? `<span class="nw" style="color:${v > 0 ? '#8fd89f' : '#e08a8a'}">${['Vida', 'Dano', 'Vel.'][k]} ${v > 0 ? '+' : ''}${v}%</span>` : '').filter(Boolean), ts = (t || []).filter((k) => TRACOS[k]).map((k) => `<b class="nw" style="color:#c8a86a;font-weight:normal" title="${TRACOS[k][1]}">${TRACOS[k][0]}</b>`); return ds.length || ts.length ? '<small>' + [...ds, ...ts].join(' · ') + '</small>' : ''; };
 const QUALIDADES = ['Fraca', 'Comum', 'Vigorosa', 'Ancestral', 'Profana'];

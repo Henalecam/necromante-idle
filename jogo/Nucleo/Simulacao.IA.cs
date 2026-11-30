@@ -143,6 +143,11 @@ namespace Necro.Nucleo
                 }
             }
             if (e.Oculto && TickAtual * DT >= e.OcultoAte) Revelar(e);
+            if (e.Especie == EspecieId.Lacador && Cfg.HabilidadesDeEspecie && (e.TempoHabilidade -= DT) <= 0f)
+            {
+                e.TempoHabilidade = Laco(e, Faccao.Minion, 65) ? Cfg.LacadorIntervalo : 1f;
+                if (e.TempoHabilidade > 1f) { e.Animacao = EstadoAnimacao.Atacando; e.TempoAcao = 0.5f; return true; }
+            }
             if (e.Especie == EspecieId.Sineiro && Cfg.HabilidadesDeEspecie && (e.TempoHabilidade -= DT) <= 0f)
             {
                 e.TempoHabilidade = Cfg.SineiroIntervalo;
