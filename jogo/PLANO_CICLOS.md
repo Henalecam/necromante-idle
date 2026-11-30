@@ -547,3 +547,10 @@ Dono pediu ciclos a cada 5 minutos.
 - **298** (14:31): limpeza. Missão parada de matar uma espécie (ou subir o Domínio dela): a dica da faixa e do Ancião agora diz onde ela aparece ("Diabrete aparece nos andares 4–10 de cada ato. Mate essa espécie lá; o Bestiário guarda o resto."). JSON da missão ganhou "onde" (OndeVive do ciclo 297). Conferido a 390 px com a missão 9 (Praga de diabretes). teste_web4 sem erros. Publicado 1796059882-fac1.
 
 - **299** (14:42): conteúdo. Único 18 Luvas do Laço Sangrento (Luvas, andar 14+): inimigos puxados pelos seus Laçadores ficam expostos por 4 s e sofrem +40% de dano dos minions (Entidade.ExpostoAte). Teste novo (184). Gate ausente 1.30/3.77/8.11 h; ativo 0.74/2.10/5.30 h. Livro de Únicos conferido a 390 px; README 18 Únicos. Publicado 1796060569-1618.
+
+- **300** (14:52): marco de 300 ciclos, revisão para jogador novo (390 px no ciclo 281 e desktop agora). Nada publicado. O que ainda está pior, por prioridade:
+  1. Arte provisória: 10 espécies usam sprite emprestado com tinta (Laçador, Sineiro, Carpideira, Arauto, Lacaio, Cavaleiro, Magistrado, Súcubo, Colosso, Carniçal…); dá para distinguir, mas não têm silhueta própria. Pede desenho de sprites (vários ciclos).
+  2. Nomes da Blizzard ainda em chefes e personagens (Diablo, Lázarus, Açougueiro, Rei Esqueleto, Olho Óptico): esperando resposta do dono.
+  3. Começo no celular: aviso grande, dica de toque e toast de missão às vezes aparecem juntos por cima da arena nos 2 primeiros minutos.
+  4. Painel da direita no desktop é denso para quem começa (números por aliado e por inimigo), mas já dobra depois de 6/5 linhas; deixei como está.
+  5. Fim de jogo (Ato 4) não é verificável no navegador com os cheats atuais (o exército de teste não chega ao poder recomendado); os testes do core cobrem a luta.
