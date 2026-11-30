@@ -657,6 +657,8 @@ const DICA_MISSAO = ['Desça mais: ponha os minions mais fortes em campo e use o
   'Deixe o exército limpar os andares: cada inimigo morto conta.', 'Essa espécie aparece em certos andares: veja no Bestiário onde ela vive.', 'Elites aparecem nas salas ☠ e com os presságios: siga a rota por elas.', 'Toque nos orbes verdes ou espere: cada alma ceifada conta.', 'Erga almas do Filactério na aba Exército.', 'Suba qualquer construção da Necrópole.', 'Desmanche itens que não usa, no Inventário.',
   'Toque no orbe verde assim que ele sobe de um morto: só o toque conta aqui.', 'Os pactos aparecem do andar 5 em diante: escolha um nas encruzilhadas.', 'Junte 3 almas iguais da mesma qualidade e funda na aba Exército.', 'Em Regras automáticas (Exército), escolha sacrificar a reserva ao fim da expedição.', 'Ofereça Restos nos altares da Necrópole (Oferendas).',
   'Mate mais dessa espécie: o Domínio aparece no Bestiário.', 'Baús ficam nas salas ▣: toque na sala no mapa para ir até ela.', 'Salas especiais são as com símbolo no mapa: toque nelas para o grupo passar.', 'Toque no símbolo de uma sala no mapa para mudar a rota.', 'Cofres ▩ pedem a chave da sala indicada no mapa: passe por ela antes.'];
+// dica da missão parada: para caçar uma espécie, diz em que andares ela aparece (vem do core: AndarMinimo conta dentro do ato)
+function dicaDaMissao(m) { return m.onde && !/só chamada|chefe/.test(m.onde) ? `${m.onde}. Mate essa espécie lá; o Bestiário guarda o resto.` : DICA_MISSAO[m.tipo]; }
 function fimDeExpedicao(p) {
   contarParada();
   if (estat) { estat.fim = tempoSim; estatAnterior = estat; } estat = null;
@@ -2050,7 +2052,7 @@ function atualizarPainel(forcar) {
   if (!m) hm = '<div class="corpo"><span class="tit">Missões da história: todas cumpridas</span><div class="hist">Agora é descer: cada andar novo rende mais. As missões deste save, os Únicos e os santuários que faltam estão na aba Masmorra.</div></div>';
   else {
     const premio = [m.ossos ? fmt(m.ossos) + ' Ossos' : '', m.essencia ? fmt(m.essencia) + ' Ess.' : ''].filter(Boolean).join(' + ');
-    hm = `<div class="corpo"><span class="tit">Missão ${m.n}/${m.total} · ${esc(m.titulo)}</span>${!m.pronta && parada.n === m.n && parada.exp >= 3 && DICA_MISSAO[m.tipo] ? `<div class="hist dica" title="${esc(m.historia)}">Dica: ${DICA_MISSAO[m.tipo]}</div>` : `<div class="hist">${esc(m.historia)}</div>`}${esc(m.objetivo)}` +
+    hm = `<div class="corpo"><span class="tit">Missão ${m.n}/${m.total} · ${esc(m.titulo)}</span>${!m.pronta && parada.n === m.n && parada.exp >= 3 && DICA_MISSAO[m.tipo] ? `<div class="hist dica" title="${esc(m.historia)}">Dica: ${dicaDaMissao(m)}</div>` : `<div class="hist">${esc(m.historia)}</div>`}${esc(m.objetivo)}` +
       (m.de > 1 ? ` <span class="nota">(${m.feito}/${m.de})</span>` : '') + `<div class="barra"><div style="width:${Math.round(100 * m.feito / m.de)}%"></div></div></div>` +
       (m.pronta ? `<button data-ac="resgatar" class="pronta">Resgatar<br><small>${premio}</small></button>`
         : `<span class="nota">Prêmio:<br>${premio}</span>`);
@@ -2150,7 +2152,7 @@ function atualizarPainel(forcar) {
     }
     // o Ancião: uma dica sobre o que vem pela frente
     { const prox = (d.recorde || 0) + 1, tm = TEMAS_ANDAR[temaDoAndar(prox)], dicas = [`O andar ${prox} fica em <b>${tm[0]}</b>: ${tm[4]}.`];
-      if (d.missao && !d.missao.pronta && parada.n === d.missao.n && parada.exp >= 3 && DICA_MISSAO[d.missao.tipo]) dicas.unshift(`A missão <b>${esc(d.missao.titulo)}</b> está parada há ${parada.exp} expedições. ${DICA_MISSAO[d.missao.tipo]}`);
+      if (d.missao && !d.missao.pronta && parada.n === d.missao.n && parada.exp >= 3 && DICA_MISSAO[d.missao.tipo]) dicas.unshift(`A missão <b>${esc(d.missao.titulo)}</b> está parada há ${parada.exp} expedições. ${dicaDaMissao(d.missao)}`);
       if (d.acougueiro === 1) dicas.push('O <b>Açougueiro</b> ainda espera atrás da porta do andar 2. Volte forte: ele larga o Cutelo.');
       if (d.canil === 1) dicas.push('O <b>Canil Maldito</b> espera no andar ' + d.canilAndar + ': cães em bando. Minions de área e bom tanque ajudam.');
       if (d.forja === 1) dicas.push('A <b>Forja do Abismo</b> espera no andar ' + d.forjaAndar + ': Brasamor e os Lacaios Ígneos. Mate os Lacaios de longe.');
