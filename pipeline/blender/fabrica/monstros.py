@@ -759,7 +759,8 @@ def necromante(variante="necromante"):
     carcereiro = variante == "carcereiro"   # chefe do Ato 2: manto negro-violeta, correntes, cajado-gaiola com alma roxa
     carpideira = variante == "carpideira"   # Carpideira: véu longo cinza-azulado, mãos juntas com um lenço, sem arma nem ossos à mostra
     arauto = variante == "arauto"           # Arauto de Cinzas: manto carvão chamuscado, estandarte rasgado nas costas, braseiro na mão
-    simples = carpideira or arauto          # sem coroa, ombreiras, caveirinhas nem cajado do necromante
+    magistrado = variante == "magistrado"   # Magistrado: toga roxa com faixa dourada, chapéu alto de juiz, livro aberto e selo de bronze
+    simples = carpideira or arauto or magistrado          # sem coroa, ombreiras, caveirinhas nem cajado do necromante
     B.cena_limpa()
     J = juntas(tronco=1.05, ombros=1.05)
     extras = {"cajado": (J["mao.R"] + Vector((0, -0.02, 0.03)), J["mao.R"] + Vector((0, -0.02, 0.5)), "mao.R")}
@@ -793,6 +794,10 @@ def necromante(variante="necromante"):
         olho = B.mat_emissao("OlhoViolet", (0.7, 0.3, 1.0), 45.0)
         alma = B.mat_emissao("AlmaRoxa", (0.6, 0.25, 1.0), 18.0)
 
+    if magistrado:
+        manto = B.mat_liso("TogaRoxa", (0.10, 0.025, 0.16), 0.75)
+        forro = B.mat_liso("FaixaOuro", (0.55, 0.38, 0.10), 0.35, 0.8)
+        olho = B.mat_emissao("OlhoVioleta", (0.8, 0.4, 1.0), 30.0)
     if arauto:
         manto = B.mat_pano("MantoChamuscado", (0.07, 0.06, 0.055), (0.22, 0.07, 0.02))
         forro = B.mat_pano("Estandarte", (0.30, 0.06, 0.03), (0.06, 0.02, 0.01))
@@ -903,6 +908,23 @@ def necromante(variante="necromante"):
             M.tubo("AnelFoice", [(h.x + 0.03 * math.cos(a), h.y + 0.03 * math.sin(a), h.z + 0.80) for a in [math.radians(x) for x in range(0, 361, 60)]], [0.009] * 7, ouro, "cajado", subdiv=1)
             for zz in (-0.76, -0.70):
                 M.cone("PontaFoice", h + Vector((0, 0, zz)), h + Vector((0, 0, zz - 0.10)), 0.02, aco, "cajado", segs=5)
+        if magistrado:
+            # faixa dourada pela frente, chapéu alto de juiz, livro aberto na esquerda e selo de bronze na direita
+            pz = J["peito"].z
+            M.tubo("FaixaToga", [(0.0, -0.16, pz + 0.10), (0.0, -0.17, co.z), (0.0, -0.20, q.z - 0.10), (0.0, -0.28, 0.08)], [(0.008, 0.06)] * 4, forro, "peito", subdiv=1)
+            ch = c + Vector((0, -0.01, 0.26))
+            M.tubo("Chapeu", [ch, ch + Vector((0, 0.0, 0.10)), ch + Vector((0, 0.01, 0.24))], [0.15, 0.13, 0.11], manto, "cabeca", subdiv=1)
+            M.tubo("ChapeuAba", [(ch.x + 0.16 * math.cos(a), ch.y + 0.16 * math.sin(a), ch.z) for a in [math.radians(x) for x in range(0, 361, 30)]], [0.02] * 13, forro, "cabeca", subdiv=1)
+            M.tubo("ChapeuTopo", [(ch.x + 0.11 * math.cos(a), ch.y + 0.01 + 0.11 * math.sin(a), ch.z + 0.24) for a in [math.radians(x) for x in range(0, 361, 30)]], [0.014] * 13, forro, "cabeca", subdiv=1)
+            ml = J["mao.L"]
+            couro_l = B.mat_liso("CapaLivro", (0.18, 0.05, 0.04), 0.6)
+            papel = B.mat_liso("Paginas", (0.70, 0.64, 0.50), 0.8)
+            M.caixa("LivroCapaE", ml + Vector((0.07, -0.08, 0.04)), (0.14, 0.012, 0.20), couro_l, "mao.L", rot=(0, 0, 25))
+            M.caixa("LivroCapaD", ml + Vector((-0.06, -0.10, 0.04)), (0.14, 0.012, 0.20), couro_l, "mao.L", rot=(0, 0, -25))
+            M.caixa("LivroPaginas", ml + Vector((0.0, -0.085, 0.05)), (0.24, 0.03, 0.18), papel, "mao.L")
+            mr = J["mao.R"]
+            M.tubo("SeloCabo", [mr + Vector((0, 0.06, 0)), mr + Vector((0, -0.22, 0))], [0.015, 0.015], madeira, "mao.R", subdiv=0)
+            M.tubo("SeloCabeca", [mr + Vector((-0.07, -0.24, 0)), mr + Vector((0.07, -0.24, 0))], [0.045, 0.045], ouro, "mao.R", subdiv=0)
         if arauto:
             # haste com estandarte rasgado presa às costas e braseiro aceso na mão direita
             ferro_a = B.mat_metal("FerroAsh", qtd=0.5)
@@ -952,7 +974,7 @@ def necromante(variante="necromante"):
     anim_morrer(rig, base)
     acoes = [dict(a) for a in ACOES_PADRAO if foice or a["nome"] != "atacar"]
     acoes.insert(2, {"nome": "conjurar", "acao_blender": "Conjurar", "lista_frames": [1, 4, 7, 11, 15, 19], "fps": 12, "loop": False})
-    return rig, "Parado", acoes, {"altura_px": 96 if acolito else 100 if aparicao else 150 if carcereiro else 90 if carpideira else 98 if arauto else 104}
+    return rig, "Parado", acoes, {"altura_px": 96 if acolito else 100 if aparicao else 150 if carcereiro else 90 if carpideira else 98 if arauto else 100 if magistrado else 104}
 
 
 def carpideira():
@@ -961,6 +983,10 @@ def carpideira():
 
 def arautodecinzas():
     return necromante("arauto")
+
+
+def magistrado():
+    return necromante("magistrado")
 
 
 def acolito_caido():
@@ -1242,7 +1268,7 @@ def cao_de_cripta(variante="cao"):
     return rig, "Parado", acoes, {"altura_px": 68 if res else 54}
 
 
-MONSTROS = {"esqueleto": esqueleto, "sineiro": sineiro, "lacador": lacador, "carpideira": carpideira, "arautodecinzas": arautodecinzas, "zumbi": zumbi, "diabrete": diabrete, "necromante": necromante,
+MONSTROS = {"esqueleto": esqueleto, "sineiro": sineiro, "lacador": lacador, "carpideira": carpideira, "arautodecinzas": arautodecinzas, "magistrado": magistrado, "zumbi": zumbi, "diabrete": diabrete, "necromante": necromante,
             "arqueiroossudo": arqueiro_ossudo, "acolitocaido": acolito_caido,
             "abadessacosturada": abadessa, "caodecripta": cao_de_cripta, "esqueleto_elite": esqueleto_elite,
             "necromante_foice": lambda: necromante("foice"),

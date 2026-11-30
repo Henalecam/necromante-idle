@@ -1,5 +1,5 @@
 // Desenho e interface da versão de navegador. As regras do jogo rodam no núcleo C# (WebAssembly): aqui só se desenha.
-const ESPECIES = ['esqueleto', 'zumbi', 'diabrete', 'necromante', 'necromante_foice', 'arqueiroossudo', 'acolitocaido', 'abadessacosturada', 'caodecripta', 'esqueleto_elite', 'carnical', 'diabodeguerra', 'aparicao', 'colossodeossos', 'resprofana', 'carcereirodealmas', 'sineiro', 'lacador', 'carpideira', 'arautodecinzas'];
+const ESPECIES = ['esqueleto', 'zumbi', 'diabrete', 'necromante', 'necromante_foice', 'arqueiroossudo', 'acolitocaido', 'abadessacosturada', 'caodecripta', 'esqueleto_elite', 'carnical', 'diabodeguerra', 'aparicao', 'colossodeossos', 'resprofana', 'carcereirodealmas', 'sineiro', 'lacador', 'carpideira', 'arautodecinzas', 'magistrado'];
 const ACAO = { Parado: 'parado', Andando: 'andar', Atacando: 'atacar', Conjurando: 'conjurar', Morrendo: 'morrer' };
 const TPS = 10, CHAVE = 'necromante-idle-save-v1';
 const $ = (id) => document.getElementById(id);
@@ -36,7 +36,7 @@ async function carregarArte() {
 }
 
 // espécies ainda sem modelo próprio: usam um sprite existente, com outra escala e cor, até o render delas ficar pronto
-const PROVISORIO = { lacaioigneo: ['diabrete', 1.25, '255,140,30', 0.55], diablo: ['diabrete', 1.4, '150,14,10', 0.42], lazarus: ['acolitocaido', 1.35, '120,20,20', 0.5], cavaleironegro: ['esqueleto_elite', 1.07, '14,14,26', 0.6], magistrado: ['acolitocaido', 1.1, '150,60,220', 0.45], sucubo: ['acolitocaido', 1.05, '215,40,95', 0.45], carnical: ['zumbi', 0.92, '110,150,175', 0.38], diabodeguerra: ['diabrete', 1.9, '50,8,8', 0.32], aparicao: ['acolitocaido', 1.0, '110,190,255', 0.5], colossodeossos: ['esqueleto', 1.75, '80,70,50', 0.28], resprofana: ['caodecripta', 1.55, '235,225,215', 0.5], carcereirodealmas: ['aparicao', 2.1, '46,12,78', 0.8] };
+const PROVISORIO = { lacaioigneo: ['diabrete', 1.25, '255,140,30', 0.55], diablo: ['diabrete', 1.4, '150,14,10', 0.42], lazarus: ['acolitocaido', 1.35, '120,20,20', 0.5], cavaleironegro: ['esqueleto_elite', 1.07, '14,14,26', 0.6], sucubo: ['acolitocaido', 1.05, '215,40,95', 0.45], carnical: ['zumbi', 0.92, '110,150,175', 0.38], diabodeguerra: ['diabrete', 1.9, '50,8,8', 0.32], aparicao: ['acolitocaido', 1.0, '110,190,255', 0.5], colossodeossos: ['esqueleto', 1.75, '80,70,50', 0.28], resprofana: ['caodecripta', 1.55, '235,225,215', 0.5], carcereirodealmas: ['aparicao', 2.1, '46,12,78', 0.8] };
 // escala como no Diablo 1: o maior monstro tem no máximo ~1,25-1,4× a altura de um esqueleto comum (sprites próprios desenhados grandes demais)
 const ESCALA_D1 = { colossodeossos: 0.73, diabodeguerra: 0.8, abadessacosturada: 0.92, carcereirodealmas: 0.97 };
 const VETOR_D1 = { Diablo: 0.6, Lazarus: 0.62 };
