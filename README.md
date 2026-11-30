@@ -1,5 +1,7 @@
 # Necromante Idle
 
+![Necromante Idle](imagens/capa.png)
+
 Um jogo *idle* sombrio com o clima do Diablo 1. Você é um necromante: o seu exército de mortos desce sozinho uma abadia
 afundada, sala por sala, andar por andar. Você assiste e dá os toques que fazem diferença: marcar o alvo, ceifar uma alma
 na hora, interromper o golpe de um chefe. Entre as descidas, gasta Ossos e Essência para crescer. O jogo continua
